@@ -77,6 +77,8 @@ type systemdManager struct {
 	logsEnabled     bool // journal logs can be read and are not disabled via SKIP_SYSTEMD_LOGS
 	patterns        []string
 	openrc          bool // collect OpenRC services instead of systemd units
+	procd           bool // collect OpenWrt procd services instead of systemd units
+	servicePIDs     map[string]int
 }
 
 // isSystemdAvailable checks if systemd is used on the system to avoid unnecessary connection attempts (#1548)
@@ -105,7 +107,7 @@ func newSystemdManager() (*systemdManager, error) {
 
 	// Check if systemd is available on the system before attempting connection
 	if !isSystemdAvailable() {
-		if manager := newOpenRCServiceManager(); manager != nil {
+		if manager := newFallbackServiceManager(); manager != nil {
 			return manager, nil
 		}
 		slog.Debug("Systemd not available")
@@ -114,7 +116,7 @@ func newSystemdManager() (*systemdManager, error) {
 
 	conn, err := dbus.NewSystemConnectionContext(context.Background())
 	if err != nil {
-		if manager := newOpenRCServiceManager(); manager != nil {
+		if manager := newFallbackServiceManager(); manager != nil {
 			return manager, nil
 		}
 		slog.Debug("Error connecting to systemd", "err", err, "ref", "https://beszel.dev/guide/systemd")
@@ -124,7 +126,7 @@ func newSystemdManager() (*systemdManager, error) {
 	// dbus may be present without systemd (e.g. runit, OpenRC), so verify systemd is on the bus (#2555)
 	if _, err := conn.GetManagerProperty("Version"); err != nil {
 		conn.Close()
-		if manager := newOpenRCServiceManager(); manager != nil {
+		if manager := newFallbackServiceManager(); manager != nil {
 			return manager, nil
 		}
 		slog.Debug("Systemd not available on dbus", "err", err)
@@ -140,6 +142,13 @@ func newSystemdManager() (*systemdManager, error) {
 	manager.startWorker(conn)
 
 	return manager, nil
+}
+
+func newFallbackServiceManager() *systemdManager {
+	if manager := newOpenRCServiceManager(); manager != nil {
+		return manager
+	}
+	return newProcdServiceManager()
 }
 
 func (sm *systemdManager) startWorker(conn *dbus.Conn) {
@@ -180,6 +189,9 @@ func (sm *systemdManager) getFailedServiceCount() uint16 {
 func (sm *systemdManager) getServiceStats(conn *dbus.Conn, refresh bool) []*systemd.Service {
 	if sm.openrc {
 		return sm.getOpenRCServiceStats(refresh)
+	}
+	if sm.procd {
+		return sm.getProcdServiceStats(refresh)
 	}
 
 	// start := time.Now()
@@ -348,6 +360,9 @@ func (sm *systemdManager) getServiceDetails(serviceName string) (systemd.Service
 	if sm.openrc {
 		return sm.getOpenRCDetails(serviceName)
 	}
+	if sm.procd {
+		return sm.getProcdDetails(serviceName)
+	}
 	conn, err := dbus.NewSystemConnectionContext(context.Background())
 	if err != nil {
 		return nil, err
@@ -415,6 +430,9 @@ func (sm *systemdManager) monitoredUnitName(serviceName string) (string, bool) {
 func (sm *systemdManager) getServiceLogs(serviceName string) (string, error) {
 	if sm.openrc {
 		return "", errors.New("service logs are unavailable for OpenRC")
+	}
+	if sm.procd {
+		return "", errors.New("service logs are unavailable for procd")
 	}
 	if !sm.logsEnabled {
 		return "", errors.New("systemd logs disabled")
