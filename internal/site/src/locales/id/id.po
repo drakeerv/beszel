@@ -156,7 +156,7 @@ msgstr "Aktif"
 msgid "Active Alerts"
 msgstr "Peringatan Aktif"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Active state"
 msgstr "Status aktif"
 
@@ -198,7 +198,7 @@ msgstr "Sesuaikan lebar layar utama"
 msgid "Admin"
 msgstr "Admin"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "After"
 msgstr "Setelah"
 
@@ -338,15 +338,15 @@ msgstr "Baterai"
 msgid "Battery"
 msgstr "Baterai"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became active"
 msgstr "Menjadi aktif"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became inactive"
 msgstr "Menjadi inaktif"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Before"
 msgstr "Sebelum"
 
@@ -375,8 +375,8 @@ msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "Bit (Kbps, Mbps, Gbps)"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Boot state"
-msgstr "Status memulai"
+#~ msgid "Boot state"
+#~ msgstr "Status memulai"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -396,15 +396,15 @@ msgstr "Byte (KB/s, MB/s, GB/s)"
 msgid "Cache / Buffers"
 msgstr "Cache / Buffers"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can reload"
 msgstr "Dapat dimuatulang"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can start"
 msgstr "Dapat dimulai"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can stop"
 msgstr "Dapat diberhentikan"
 
@@ -415,7 +415,7 @@ msgstr "Dapat diberhentikan"
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Capabilities"
 msgstr "Kapabilitas"
 
@@ -568,7 +568,7 @@ msgstr "Konfigurasikan pemantauan respons dari agen ini."
 msgid "Confirm password"
 msgstr "Konfirmasi kata sandi"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Conflicts"
 msgstr "Konflik"
 
@@ -668,7 +668,7 @@ msgid "Core"
 msgstr "Inti"
 
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
 msgstr "CPU"
@@ -681,7 +681,7 @@ msgstr "Inti CPU"
 msgid "CPU I/O Wait"
 msgstr "Waktu tunggu I/O CPU (IOWait)"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "CPU Peak"
 msgstr "Puncak CPU"
 
@@ -689,7 +689,7 @@ msgstr "Puncak CPU"
 msgid "CPU Steal Time"
 msgstr "Waktu CPU yang diambil hypervisor (Steal)"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "CPU time"
 msgstr "Waktu CPU"
 
@@ -788,7 +788,7 @@ msgstr "Hapus"
 msgid "Delete fingerprint"
 msgstr "Hapus fingerprint"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Description"
 msgstr "Deskripsi"
 
@@ -850,7 +850,7 @@ msgid "Docker Network I/O"
 msgstr "I/O Jaringan Docker"
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Documentation"
 msgstr "Dokumentasi"
 
@@ -950,7 +950,7 @@ msgstr "Sementara"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Error"
 msgstr "Kesalahan"
 
@@ -965,7 +965,7 @@ msgstr "Contoh:"
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "Melebihi {0}{1} dalam {2, plural, one {# menit} other {# menit}} terakhir"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exec main PID"
 msgstr "PID utama exec"
 
@@ -973,7 +973,7 @@ msgstr "PID utama exec"
 msgid "Existing systems not defined in <0>config.yml</0> will be deleted. Please make regular backups."
 msgstr "Sistem yang ada yang tidak didefinisikan dalam <0>config.yml</0> akan dihapus. Silakan buat cadangan secara teratur."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exited active"
 msgstr "Keluar aktif"
 
@@ -1022,8 +1022,8 @@ msgstr "Gagal mengautentikasi"
 msgid "Failed to delete monitors."
 msgstr "Gagal menghapus monitor."
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed to load logs."
 msgstr "Gagal memuat log."
 
@@ -1054,7 +1054,7 @@ msgid "Failed to update monitors."
 msgstr "Gagal memperbarui monitor."
 
 #. placeholder {0}: statusTotals[ServiceStatus.Failed]
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed: {0}"
 msgstr "Gagal: {0}"
 
@@ -1070,7 +1070,7 @@ msgstr "Kipas"
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Filter..."
 msgstr "Saring..."
@@ -1110,7 +1110,7 @@ msgid "Full"
 msgstr "Penuh"
 
 #: src/components/containers-table/containers-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Fullscreen"
 msgstr "Layar penuh"
 
@@ -1258,12 +1258,12 @@ msgstr "Tampilan"
 msgid "Layout width"
 msgstr "Lebar tampilan"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Lifecycle"
 msgstr "Siklus hidup"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "limit"
 msgstr "batas"
 
@@ -1289,11 +1289,11 @@ msgid "Load Avg"
 msgstr "Rata-rata Beban"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Load state"
-msgstr "Beban saat ini"
+#~ msgid "Load state"
+#~ msgstr "Beban saat ini"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Loading..."
 msgstr "Memuat..."
 
@@ -1315,7 +1315,7 @@ msgstr "Percobaan masuk gagal"
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/navbar.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Logs"
 msgstr "Log"
 
@@ -1333,7 +1333,7 @@ msgstr "Kehilangan paket"
 msgid "Loss 1h"
 msgstr "Kehilangan paket 1 jam"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Main PID"
 msgstr "PID utama"
 
@@ -1363,18 +1363,18 @@ msgstr "Maks. 1 jam"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Memory"
 msgstr "Memori"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory limit"
 msgstr "Batas memori"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory Peak"
 msgstr "Puncak Memori"
 
@@ -1419,8 +1419,8 @@ msgstr "Titik kait"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Name"
 msgstr "Nama"
 
@@ -1468,9 +1468,9 @@ msgstr "Trafik jaringan antarmuka publik"
 msgid "Network unit"
 msgstr "Unit jaringan"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No"
 msgstr "Tidak"
 
@@ -1478,12 +1478,12 @@ msgstr "Tidak"
 msgid "No detail data for this pool."
 msgstr "Tidak ada data terperinci yang tersedia untuk pool ini."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No logs found."
 msgstr "Log tidak ditemukan."
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results found."
 msgstr "Tidak ada hasil ditemukan."
 
@@ -1494,7 +1494,7 @@ msgstr "Tidak ada hasil ditemukan."
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results."
 msgstr "Tidak ada hasil."
 
@@ -1760,7 +1760,7 @@ msgstr "Utilisasi tepat pada waktu yang direkam"
 msgid "Preferred Language"
 msgstr "Pilihan Bahasa"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Process started"
 msgstr "Proses dimulai"
 
@@ -1824,11 +1824,11 @@ msgstr "Diterima"
 #: src/components/logs-display.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Refresh"
 msgstr "Muat ulang"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Relationships"
 msgstr "Relasi"
 
@@ -1840,11 +1840,11 @@ msgstr "Minta kata sandi sekali pakai"
 msgid "Request OTP"
 msgstr "Minta OTP"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Required by"
 msgstr "Diperlukan oleh"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Requires"
 msgstr "Memerlukan"
 
@@ -1869,7 +1869,7 @@ msgstr "Respons"
 msgid "Response time monitoring from agents."
 msgstr "Pemantauan waktu respons dari agen."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Restarts"
 msgstr "Restart"
 
@@ -1903,7 +1903,7 @@ msgstr "Ganti ulang token"
 msgid "Rows per page"
 msgstr "Baris per halaman"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Runtime Metrics"
 msgstr "Metrik Runtime"
 
@@ -2031,11 +2031,20 @@ msgstr "Dikirim"
 msgid "Serial Number"
 msgstr "Nomor Seri"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Service Details"
 msgstr "Detail Layanan"
 
+#: src/components/services-table/services-table.tsx
+msgid "Service file"
+msgstr ""
+
+#: src/components/services-table/services-table.tsx
+msgid "Service state"
+msgstr ""
+
 #: src/components/routes/system.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Services"
 msgstr "Layanan"
@@ -2088,23 +2097,27 @@ msgstr "Urutkan Berdasarkan"
 msgid "Start Time"
 msgstr "Waktu Mulai"
 
+#: src/components/services-table/services-table.tsx
+msgid "Startup state"
+msgstr ""
+
 #. Context: alert state (active or resolved)
 #: src/components/alerts-history-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "State"
 msgstr "Status"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/lib/alerts.ts
 msgid "Status"
 msgstr "Status"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Sub State"
 msgstr "Sub Status"
 
@@ -2146,8 +2159,8 @@ msgid "System load averages over time"
 msgstr "Rata-rata beban sistem dari waktu ke waktu"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Systemd Services"
-msgstr "Layanan Systemd"
+#~ msgid "Systemd Services"
+#~ msgstr "Layanan Systemd"
 
 #: src/components/navbar.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -2179,7 +2192,7 @@ msgstr "Target"
 msgid "target[,protocol[,port[,interval[,server]]]]"
 msgstr ""
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Tasks"
 msgstr "Tugas"
 
@@ -2300,15 +2313,15 @@ msgstr "Total waktu yang dihabiskan untuk baca/tulis (dapat melebihi 100%)"
 #. placeholder {0}: data.length
 #. placeholder {0}: rows.length
 #: src/components/routes/system/package-updates-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Total: {0}"
 msgstr "Total: {0}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggered by"
 msgstr "Dipicu oleh"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggers"
 msgstr "Pemicu"
 
@@ -2333,12 +2346,16 @@ msgid "Triggers when an HTTPS certificate nears expiration"
 msgstr "Terpicu saat sertifikat HTTPS mendekati kedaluwarsa"
 
 #: src/lib/alerts.ts
+msgid "Triggers when any monitored service enters the failed state"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when any sensor exceeds a threshold"
 msgstr "Dipicu ketika sensor apa pun melebihi ambang batas"
 
 #: src/lib/alerts.ts
-msgid "Triggers when any systemd service enters the failed state"
-msgstr "Dipicu saat layanan systemd memasuki status gagal"
+#~ msgid "Triggers when any systemd service enters the failed state"
+#~ msgstr "Dipicu saat layanan systemd memasuki status gagal"
 
 #: src/lib/alerts.ts
 msgid "Triggers when battery charge drops below a threshold"
@@ -2392,8 +2409,8 @@ msgid "Unhealthy"
 msgstr "Tidak sehat"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Unit file"
-msgstr "File unit"
+#~ msgid "Unit file"
+#~ msgstr "File unit"
 
 #. Temperature / network units
 #: src/components/routes/settings/general.tsx
@@ -2413,8 +2430,8 @@ msgstr "Token universal"
 msgid "Unknown"
 msgstr "Tidak diketahui"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Unlimited"
 msgstr "Tidak terbatas"
 
@@ -2442,11 +2459,11 @@ msgstr "Perbarui"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Updated"
 msgstr "Diperbarui"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Updated every 10 minutes."
 msgstr "Diperbarui setiap 10 menit."
 
@@ -2542,7 +2559,7 @@ msgstr "Menunggu cukup record untuk ditampilkan"
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."
 msgstr "Ingin membantu meningkatkan terjemahan kami? Periksa <0>Crowdin</0> untuk detail."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Wants"
 msgstr "Menginginkan"
 
@@ -2599,9 +2616,9 @@ msgstr "Konfigurasi YAML"
 msgid "YAML Configuration"
 msgstr "Konfigurasi YAML"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Yes"
 msgstr "Ya"
 

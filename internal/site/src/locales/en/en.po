@@ -151,7 +151,7 @@ msgstr "Active"
 msgid "Active Alerts"
 msgstr "Active Alerts"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Active state"
 msgstr "Active state"
 
@@ -193,7 +193,7 @@ msgstr "Adjust the width of the main layout"
 msgid "Admin"
 msgstr "Admin"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "After"
 msgstr "After"
 
@@ -333,15 +333,15 @@ msgstr "Bat"
 msgid "Battery"
 msgstr "Battery"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became active"
 msgstr "Became active"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became inactive"
 msgstr "Became inactive"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Before"
 msgstr "Before"
 
@@ -370,8 +370,8 @@ msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "Bits (Kbps, Mbps, Gbps)"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Boot state"
-msgstr "Boot state"
+#~ msgid "Boot state"
+#~ msgstr "Boot state"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -391,15 +391,15 @@ msgstr "Bytes (KB/s, MB/s, GB/s)"
 msgid "Cache / Buffers"
 msgstr "Cache / Buffers"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can reload"
 msgstr "Can reload"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can start"
 msgstr "Can start"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can stop"
 msgstr "Can stop"
 
@@ -410,7 +410,7 @@ msgstr "Can stop"
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Capabilities"
 msgstr "Capabilities"
 
@@ -563,7 +563,7 @@ msgstr "Configure response monitoring from this agent."
 msgid "Confirm password"
 msgstr "Confirm password"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Conflicts"
 msgstr "Conflicts"
 
@@ -663,7 +663,7 @@ msgid "Core"
 msgstr "Core"
 
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
 msgstr "CPU"
@@ -676,7 +676,7 @@ msgstr "CPU Cores"
 msgid "CPU I/O Wait"
 msgstr "CPU I/O Wait"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "CPU Peak"
 msgstr "CPU Peak"
 
@@ -684,7 +684,7 @@ msgstr "CPU Peak"
 msgid "CPU Steal Time"
 msgstr "CPU Steal Time"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "CPU time"
 msgstr "CPU time"
 
@@ -783,7 +783,7 @@ msgstr "Delete"
 msgid "Delete fingerprint"
 msgstr "Delete fingerprint"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Description"
 msgstr "Description"
 
@@ -845,7 +845,7 @@ msgid "Docker Network I/O"
 msgstr "Docker Network I/O"
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Documentation"
 msgstr "Documentation"
 
@@ -945,7 +945,7 @@ msgstr "Ephemeral"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Error"
 msgstr "Error"
 
@@ -960,7 +960,7 @@ msgstr "Example:"
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exec main PID"
 msgstr "Exec main PID"
 
@@ -968,7 +968,7 @@ msgstr "Exec main PID"
 msgid "Existing systems not defined in <0>config.yml</0> will be deleted. Please make regular backups."
 msgstr "Existing systems not defined in <0>config.yml</0> will be deleted. Please make regular backups."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exited active"
 msgstr "Exited active"
 
@@ -1017,8 +1017,8 @@ msgstr "Failed to authenticate"
 msgid "Failed to delete monitors."
 msgstr "Failed to delete monitors."
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed to load logs."
 msgstr "Failed to load logs."
 
@@ -1049,7 +1049,7 @@ msgid "Failed to update monitors."
 msgstr "Failed to update monitors."
 
 #. placeholder {0}: statusTotals[ServiceStatus.Failed]
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed: {0}"
 msgstr "Failed: {0}"
 
@@ -1065,7 +1065,7 @@ msgstr "Fans"
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Filter..."
 msgstr "Filter..."
@@ -1105,7 +1105,7 @@ msgid "Full"
 msgstr "Full"
 
 #: src/components/containers-table/containers-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Fullscreen"
 msgstr "Fullscreen"
 
@@ -1253,12 +1253,12 @@ msgstr "Layout"
 msgid "Layout width"
 msgstr "Layout width"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Lifecycle"
 msgstr "Lifecycle"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "limit"
 msgstr "limit"
 
@@ -1284,11 +1284,11 @@ msgid "Load Avg"
 msgstr "Load Avg"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Load state"
-msgstr "Load state"
+#~ msgid "Load state"
+#~ msgstr "Load state"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Loading..."
 msgstr "Loading..."
 
@@ -1310,7 +1310,7 @@ msgstr "Login attempt failed"
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/navbar.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Logs"
 msgstr "Logs"
 
@@ -1328,7 +1328,7 @@ msgstr "Loss"
 msgid "Loss 1h"
 msgstr "Loss 1h"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Main PID"
 msgstr "Main PID"
 
@@ -1358,18 +1358,18 @@ msgstr "Max 1h"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Memory"
 msgstr "Memory"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory limit"
 msgstr "Memory limit"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory Peak"
 msgstr "Memory Peak"
 
@@ -1414,8 +1414,8 @@ msgstr "Mountpoint"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Name"
 msgstr "Name"
 
@@ -1463,9 +1463,9 @@ msgstr "Network traffic of public interfaces"
 msgid "Network unit"
 msgstr "Network unit"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No"
 msgstr "No"
 
@@ -1473,12 +1473,12 @@ msgstr "No"
 msgid "No detail data for this pool."
 msgstr "No detail data for this pool."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No logs found."
 msgstr "No logs found."
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results found."
 msgstr "No results found."
 
@@ -1489,7 +1489,7 @@ msgstr "No results found."
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results."
 msgstr "No results."
 
@@ -1755,7 +1755,7 @@ msgstr "Precise utilization at the recorded time"
 msgid "Preferred Language"
 msgstr "Preferred Language"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Process started"
 msgstr "Process started"
 
@@ -1819,11 +1819,11 @@ msgstr "Received"
 #: src/components/logs-display.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Refresh"
 msgstr "Refresh"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Relationships"
 msgstr "Relationships"
 
@@ -1835,11 +1835,11 @@ msgstr "Request a one-time password"
 msgid "Request OTP"
 msgstr "Request OTP"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Required by"
 msgstr "Required by"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Requires"
 msgstr "Requires"
 
@@ -1864,7 +1864,7 @@ msgstr "Response"
 msgid "Response time monitoring from agents."
 msgstr "Response time monitoring from agents."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Restarts"
 msgstr "Restarts"
 
@@ -1898,7 +1898,7 @@ msgstr "Rotate token"
 msgid "Rows per page"
 msgstr "Rows per page"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Runtime Metrics"
 msgstr "Runtime Metrics"
 
@@ -2026,11 +2026,20 @@ msgstr "Sent"
 msgid "Serial Number"
 msgstr "Serial Number"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Service Details"
 msgstr "Service Details"
 
+#: src/components/services-table/services-table.tsx
+msgid "Service file"
+msgstr "Service file"
+
+#: src/components/services-table/services-table.tsx
+msgid "Service state"
+msgstr "Service state"
+
 #: src/components/routes/system.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Services"
 msgstr "Services"
@@ -2083,23 +2092,27 @@ msgstr "Sort By"
 msgid "Start Time"
 msgstr "Start Time"
 
+#: src/components/services-table/services-table.tsx
+msgid "Startup state"
+msgstr "Startup state"
+
 #. Context: alert state (active or resolved)
 #: src/components/alerts-history-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "State"
 msgstr "State"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/lib/alerts.ts
 msgid "Status"
 msgstr "Status"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Sub State"
 msgstr "Sub State"
 
@@ -2141,8 +2154,8 @@ msgid "System load averages over time"
 msgstr "System load averages over time"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Systemd Services"
-msgstr "Systemd Services"
+#~ msgid "Systemd Services"
+#~ msgstr "Systemd Services"
 
 #: src/components/navbar.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -2174,7 +2187,7 @@ msgstr "Target"
 msgid "target[,protocol[,port[,interval[,server]]]]"
 msgstr "target[,protocol[,port[,interval[,server]]]]"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Tasks"
 msgstr "Tasks"
 
@@ -2295,15 +2308,15 @@ msgstr "Total time spent on read/write (can exceed 100%)"
 #. placeholder {0}: data.length
 #. placeholder {0}: rows.length
 #: src/components/routes/system/package-updates-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Total: {0}"
 msgstr "Total: {0}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggered by"
 msgstr "Triggered by"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggers"
 msgstr "Triggers"
 
@@ -2328,12 +2341,16 @@ msgid "Triggers when an HTTPS certificate nears expiration"
 msgstr "Triggers when an HTTPS certificate nears expiration"
 
 #: src/lib/alerts.ts
+msgid "Triggers when any monitored service enters the failed state"
+msgstr "Triggers when any monitored service enters the failed state"
+
+#: src/lib/alerts.ts
 msgid "Triggers when any sensor exceeds a threshold"
 msgstr "Triggers when any sensor exceeds a threshold"
 
 #: src/lib/alerts.ts
-msgid "Triggers when any systemd service enters the failed state"
-msgstr "Triggers when any systemd service enters the failed state"
+#~ msgid "Triggers when any systemd service enters the failed state"
+#~ msgstr "Triggers when any systemd service enters the failed state"
 
 #: src/lib/alerts.ts
 msgid "Triggers when battery charge drops below a threshold"
@@ -2387,8 +2404,8 @@ msgid "Unhealthy"
 msgstr "Unhealthy"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Unit file"
-msgstr "Unit file"
+#~ msgid "Unit file"
+#~ msgstr "Unit file"
 
 #. Temperature / network units
 #: src/components/routes/settings/general.tsx
@@ -2408,8 +2425,8 @@ msgstr "Universal token"
 msgid "Unknown"
 msgstr "Unknown"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Unlimited"
 msgstr "Unlimited"
 
@@ -2437,11 +2454,11 @@ msgstr "Update"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Updated"
 msgstr "Updated"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Updated every 10 minutes."
 msgstr "Updated every 10 minutes."
 
@@ -2537,7 +2554,7 @@ msgstr "Waiting for enough records to display"
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."
 msgstr "Want to help improve our translations? Check <0>Crowdin</0> for details."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Wants"
 msgstr "Wants"
 
@@ -2594,9 +2611,9 @@ msgstr "YAML Config"
 msgid "YAML Configuration"
 msgstr "YAML Configuration"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Yes"
 msgstr "Yes"
 

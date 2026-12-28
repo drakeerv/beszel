@@ -72,7 +72,7 @@ export enum ConnectionType {
 
 export const connectionTypeLabels = ["", "SSH", "WebSocket"] as const
 
-/** Systemd service state */
+/** Service state */
 export enum ServiceStatus {
 	Active,
 	Inactive,
@@ -84,7 +84,7 @@ export enum ServiceStatus {
 
 export const ServiceStatusLabels = ["Active", "Inactive", "Failed", "Activating", "Deactivating", "Reloading"] as const
 
-/** Systemd service sub state */
+/** Service sub state */
 export enum ServiceSubState {
 	Dead,
 	Running,

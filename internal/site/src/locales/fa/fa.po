@@ -156,7 +156,7 @@ msgstr "فعال"
 msgid "Active Alerts"
 msgstr " هشدارهای فعال"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Active state"
 msgstr "وضعیت فعال"
 
@@ -198,7 +198,7 @@ msgstr "تنظیم عرض چیدمان اصلی"
 msgid "Admin"
 msgstr "مدیر"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "After"
 msgstr "بعد از"
 
@@ -338,15 +338,15 @@ msgstr "باتری"
 msgid "Battery"
 msgstr "باتری"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became active"
 msgstr "فعال شد"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became inactive"
 msgstr "غیرفعال شد"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Before"
 msgstr "قبل از"
 
@@ -375,8 +375,8 @@ msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "بیت (کیلوبیت بر ثانیه، مگابیت بر ثانیه، گیگابیت بر ثانیه)"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Boot state"
-msgstr "وضعیت بوت"
+#~ msgid "Boot state"
+#~ msgstr "وضعیت بوت"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -396,15 +396,15 @@ msgstr "بایت (کیلوبایت بر ثانیه، مگابایت بر ثان�
 msgid "Cache / Buffers"
 msgstr "حافظه پنهان / بافرها"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can reload"
 msgstr "می‌تواند بارگذاری مجدد شود"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can start"
 msgstr "می‌تواند شروع شود"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can stop"
 msgstr "می‌تواند متوقف شود"
 
@@ -415,7 +415,7 @@ msgstr "می‌تواند متوقف شود"
 msgid "Cancel"
 msgstr "لغو"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Capabilities"
 msgstr "قابلیت‌ها"
 
@@ -568,7 +568,7 @@ msgstr "پایش پاسخ را از این ایجنت پیکربندی کنید.
 msgid "Confirm password"
 msgstr "تأیید رمز عبور"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Conflicts"
 msgstr "تعارض‌ها"
 
@@ -668,7 +668,7 @@ msgid "Core"
 msgstr "هسته"
 
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
 msgstr "پردازنده"
@@ -681,7 +681,7 @@ msgstr "هسته‌های CPU"
 msgid "CPU I/O Wait"
 msgstr "زمان انتظار ورودی/خروجی CPU (IOWait)"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "CPU Peak"
 msgstr "حداکثر CPU"
 
@@ -689,7 +689,7 @@ msgstr "حداکثر CPU"
 msgid "CPU Steal Time"
 msgstr "زمان ربوده‌شده CPU (Steal)"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "CPU time"
 msgstr "زمان CPU"
 
@@ -788,7 +788,7 @@ msgstr "حذف"
 msgid "Delete fingerprint"
 msgstr "حذف اثر انگشت"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Description"
 msgstr "توضیحات"
 
@@ -850,7 +850,7 @@ msgid "Docker Network I/O"
 msgstr "ورودی/خروجی شبکه داکر"
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Documentation"
 msgstr "مستندات"
 
@@ -950,7 +950,7 @@ msgstr "گذرا"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Error"
 msgstr "خطا"
 
@@ -965,7 +965,7 @@ msgstr "مثال:"
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "در {2, plural, one {# دقیقه} other {# دقیقه}} گذشته از {0}{1} بیشتر است"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exec main PID"
 msgstr "PID اصلی اجرایی"
 
@@ -973,7 +973,7 @@ msgstr "PID اصلی اجرایی"
 msgid "Existing systems not defined in <0>config.yml</0> will be deleted. Please make regular backups."
 msgstr "سیستم‌های موجود که در <0>config.yml</0> تعریف نشده‌اند حذف خواهند شد. لطفاً به طور منظم پشتیبان‌گیری کنید."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exited active"
 msgstr "خروج فعال"
 
@@ -1022,8 +1022,8 @@ msgstr "احراز هویت ناموفق بود"
 msgid "Failed to delete monitors."
 msgstr "حذف مانیتورها ناموفق بود."
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed to load logs."
 msgstr "بارگذاری گزارش‌ها ناموفق بود."
 
@@ -1054,7 +1054,7 @@ msgid "Failed to update monitors."
 msgstr "به‌روزرسانی مانیتورها ناموفق بود."
 
 #. placeholder {0}: statusTotals[ServiceStatus.Failed]
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed: {0}"
 msgstr "ناموفق: {0}"
 
@@ -1070,7 +1070,7 @@ msgstr "فن‌ها"
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Filter..."
 msgstr "فیلتر..."
@@ -1110,7 +1110,7 @@ msgid "Full"
 msgstr "پر"
 
 #: src/components/containers-table/containers-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Fullscreen"
 msgstr "تمام صفحه"
 
@@ -1258,12 +1258,12 @@ msgstr "طرح‌بندی"
 msgid "Layout width"
 msgstr "عرض چیدمان"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Lifecycle"
 msgstr "چرخه حیات"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "limit"
 msgstr "محدودیت"
 
@@ -1289,11 +1289,11 @@ msgid "Load Avg"
 msgstr "میانگین بار"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Load state"
-msgstr "وضعیت بارگذاری"
+#~ msgid "Load state"
+#~ msgstr "وضعیت بارگذاری"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Loading..."
 msgstr "در حال بارگذاری..."
 
@@ -1315,7 +1315,7 @@ msgstr "تلاش برای ورود ناموفق بود"
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/navbar.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Logs"
 msgstr "لاگ‌ها"
 
@@ -1333,7 +1333,7 @@ msgstr "افت"
 msgid "Loss 1h"
 msgstr "افت ۱ ساعت"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Main PID"
 msgstr "PID اصلی"
 
@@ -1363,18 +1363,18 @@ msgstr "حداکثر ۱ ساعت"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Memory"
 msgstr "حافظه"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory limit"
 msgstr "محدودیت حافظه"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory Peak"
 msgstr "حداکثر حافظه"
 
@@ -1419,8 +1419,8 @@ msgstr "نقطه اتصال"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Name"
 msgstr "نام"
 
@@ -1468,9 +1468,9 @@ msgstr "ترافیک شبکه رابط‌های عمومی"
 msgid "Network unit"
 msgstr "واحد شبکه"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No"
 msgstr "خیر"
 
@@ -1478,12 +1478,12 @@ msgstr "خیر"
 msgid "No detail data for this pool."
 msgstr "دادهٔ جزئی برای این استخر موجود نیست."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No logs found."
 msgstr "گزارشی یافت نشد."
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results found."
 msgstr "هیچ نتیجه‌ای یافت نشد."
 
@@ -1494,7 +1494,7 @@ msgstr "هیچ نتیجه‌ای یافت نشد."
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results."
 msgstr "نتیجه‌ای یافت نشد."
 
@@ -1760,7 +1760,7 @@ msgstr "میزان دقیق استفاده در زمان ثبت شده"
 msgid "Preferred Language"
 msgstr "زبان ترجیحی"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Process started"
 msgstr "فرآیند شروع شد"
 
@@ -1824,11 +1824,11 @@ msgstr "دریافت شد"
 #: src/components/logs-display.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Refresh"
 msgstr "تازه‌سازی"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Relationships"
 msgstr "روابط"
 
@@ -1840,11 +1840,11 @@ msgstr "درخواست رمز عبور یک‌بار مصرف"
 msgid "Request OTP"
 msgstr "درخواست OTP"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Required by"
 msgstr "مورد نیاز توسط"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Requires"
 msgstr "نیازمند"
 
@@ -1869,7 +1869,7 @@ msgstr "پاسخ"
 msgid "Response time monitoring from agents."
 msgstr "پایش زمان پاسخ از ایجنت‌ها."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Restarts"
 msgstr "راه‌اندازی مجدد"
 
@@ -1903,7 +1903,7 @@ msgstr "چرخش توکن"
 msgid "Rows per page"
 msgstr "ردیف در هر صفحه"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Runtime Metrics"
 msgstr "معیارهای زمان اجرا"
 
@@ -2031,11 +2031,20 @@ msgstr "ارسال شد"
 msgid "Serial Number"
 msgstr "شماره سریال"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Service Details"
 msgstr "جزئیات سرویس"
 
+#: src/components/services-table/services-table.tsx
+msgid "Service file"
+msgstr ""
+
+#: src/components/services-table/services-table.tsx
+msgid "Service state"
+msgstr ""
+
 #: src/components/routes/system.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Services"
 msgstr "سرویس‌ها"
@@ -2088,23 +2097,27 @@ msgstr "مرتب‌سازی بر اساس"
 msgid "Start Time"
 msgstr "زمان شروع"
 
+#: src/components/services-table/services-table.tsx
+msgid "Startup state"
+msgstr ""
+
 #. Context: alert state (active or resolved)
 #: src/components/alerts-history-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "State"
 msgstr "وضعیت"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/lib/alerts.ts
 msgid "Status"
 msgstr "وضعیت"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Sub State"
 msgstr "وضعیت فرعی"
 
@@ -2146,8 +2159,8 @@ msgid "System load averages over time"
 msgstr "میانگین بار سیستم در طول زمان"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Systemd Services"
-msgstr "خدمات Systemd"
+#~ msgid "Systemd Services"
+#~ msgstr "خدمات Systemd"
 
 #: src/components/navbar.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -2179,7 +2192,7 @@ msgstr "هدف"
 msgid "target[,protocol[,port[,interval[,server]]]]"
 msgstr ""
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Tasks"
 msgstr "وظایف"
 
@@ -2300,15 +2313,15 @@ msgstr "کل زمان صرف‌شده برای خواندن/نوشتن (ممکن
 #. placeholder {0}: data.length
 #. placeholder {0}: rows.length
 #: src/components/routes/system/package-updates-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Total: {0}"
 msgstr "کل: {0}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggered by"
 msgstr "فعال شده توسط"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggers"
 msgstr "محرک‌ها"
 
@@ -2333,12 +2346,16 @@ msgid "Triggers when an HTTPS certificate nears expiration"
 msgstr "زمانی که گواهی HTTPS نزدیک به انقضا باشد فعال می‌شود"
 
 #: src/lib/alerts.ts
+msgid "Triggers when any monitored service enters the failed state"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when any sensor exceeds a threshold"
 msgstr "هنگامی که هر حسگری از یک آستانه فراتر رود، فعال می‌شود"
 
 #: src/lib/alerts.ts
-msgid "Triggers when any systemd service enters the failed state"
-msgstr "هنگامی فعال می‌شود که هر سرویس systemd وارد وضعیت ناموفق شود"
+#~ msgid "Triggers when any systemd service enters the failed state"
+#~ msgstr "هنگامی فعال می‌شود که هر سرویس systemd وارد وضعیت ناموفق شود"
 
 #: src/lib/alerts.ts
 msgid "Triggers when battery charge drops below a threshold"
@@ -2392,8 +2409,8 @@ msgid "Unhealthy"
 msgstr "ناسالم"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Unit file"
-msgstr "فایل واحد"
+#~ msgid "Unit file"
+#~ msgstr "فایل واحد"
 
 #. Temperature / network units
 #: src/components/routes/settings/general.tsx
@@ -2413,8 +2430,8 @@ msgstr "توکن جهانی"
 msgid "Unknown"
 msgstr "ناشناخته"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Unlimited"
 msgstr "نامحدود"
 
@@ -2442,11 +2459,11 @@ msgstr "به‌روزرسانی"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Updated"
 msgstr "به‌روزرسانی شد"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Updated every 10 minutes."
 msgstr "هر ۱۰ دقیقه به‌روزرسانی می‌شود."
 
@@ -2542,7 +2559,7 @@ msgstr "در انتظار رکوردهای کافی برای نمایش"
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."
 msgstr "می‌خواهید به ما کمک کنید تا ترجمه‌های خود را بهتر کنیم؟ برای جزئیات بیشتر به <0>Crowdin</0> مراجعه کنید."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Wants"
 msgstr "می‌خواهد"
 
@@ -2599,9 +2616,9 @@ msgstr "پیکربندی YAML"
 msgid "YAML Configuration"
 msgstr "پیکربندی YAML"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Yes"
 msgstr "بله"
 

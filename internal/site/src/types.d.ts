@@ -544,7 +544,7 @@ export interface SmartDeviceRecord extends RecordModel {
 	updated: string
 }
 
-export interface SystemdRecord extends RecordModel {
+export interface ServiceRecord extends RecordModel {
 	system: string
 	name: string
 	state: ServiceStatus
@@ -556,7 +556,7 @@ export interface SystemdRecord extends RecordModel {
 	updated: number
 }
 
-export interface SystemdServiceDetails {
+export interface ServiceDetails {
 	AccessSELinuxContext: string
 	ActivationDetails: any[]
 	ActiveEnterTimestamp: number

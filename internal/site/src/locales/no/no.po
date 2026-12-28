@@ -156,7 +156,7 @@ msgstr "Aktiv"
 msgid "Active Alerts"
 msgstr "Aktive Alarmer"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Active state"
 msgstr "Aktiv tilstand"
 
@@ -198,7 +198,7 @@ msgstr "Juster bredden på hovedlayouten"
 msgid "Admin"
 msgstr "Admin"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "After"
 msgstr "Etter"
 
@@ -338,15 +338,15 @@ msgstr "Batteri"
 msgid "Battery"
 msgstr "Batteri"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became active"
 msgstr "Ble aktiv"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became inactive"
 msgstr "Ble inaktiv"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Before"
 msgstr "Før"
 
@@ -375,8 +375,8 @@ msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "Bits (Kbps, Mbps, Gbps)"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Boot state"
-msgstr "Oppstartstilstand"
+#~ msgid "Boot state"
+#~ msgstr "Oppstartstilstand"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -396,15 +396,15 @@ msgstr "Bytes (KB/s, MB/s, GB/s)"
 msgid "Cache / Buffers"
 msgstr "Cache / Buffere"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can reload"
 msgstr "Kan laste inn på nytt"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can start"
 msgstr "Kan starte"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can stop"
 msgstr "Kan stoppe"
 
@@ -415,7 +415,7 @@ msgstr "Kan stoppe"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Capabilities"
 msgstr "Kapabiliteter"
 
@@ -568,7 +568,7 @@ msgstr "Konfigurer overvåking av svartid fra denne agenten."
 msgid "Confirm password"
 msgstr "Bekreft passord"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Conflicts"
 msgstr "Konflikter"
 
@@ -668,7 +668,7 @@ msgid "Core"
 msgstr "Kjerne"
 
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
 msgstr "CPU"
@@ -681,7 +681,7 @@ msgstr "CPU-kjerner"
 msgid "CPU I/O Wait"
 msgstr "CPU I/O-ventetid (IOWait)"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "CPU Peak"
 msgstr "CPU-topp"
 
@@ -689,7 +689,7 @@ msgstr "CPU-topp"
 msgid "CPU Steal Time"
 msgstr "CPU-tid tatt av hypervisoren (Steal)"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "CPU time"
 msgstr "CPU-tid"
 
@@ -788,7 +788,7 @@ msgstr "Slett"
 msgid "Delete fingerprint"
 msgstr "Slett fingeravtrykk"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Description"
 msgstr "Beskrivelse"
 
@@ -850,7 +850,7 @@ msgid "Docker Network I/O"
 msgstr "Docker Nettverks-I/O"
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Documentation"
 msgstr "Dokumentasjon"
 
@@ -950,7 +950,7 @@ msgstr "Midlertidig"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Error"
 msgstr "Feil"
 
@@ -965,7 +965,7 @@ msgstr "Eksempel:"
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "Overstiger {0}{1} {2, plural, one {det siste minuttet} other {de siste # minuttene}}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exec main PID"
 msgstr "Hovedprosess-ID"
 
@@ -973,7 +973,7 @@ msgstr "Hovedprosess-ID"
 msgid "Existing systems not defined in <0>config.yml</0> will be deleted. Please make regular backups."
 msgstr "Eksisterende systemer som ikke er er definert i <0>config.yml</0> vil bli slettet. Vennligst ta jevnlige sikkerhetskopier."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exited active"
 msgstr "Avsluttet aktiv"
 
@@ -1022,8 +1022,8 @@ msgstr "Autentisering mislyktes"
 msgid "Failed to delete monitors."
 msgstr "Kunne ikke slette monitorer."
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed to load logs."
 msgstr "Kunne ikke laste logger."
 
@@ -1054,7 +1054,7 @@ msgid "Failed to update monitors."
 msgstr "Kunne ikke oppdatere monitorer."
 
 #. placeholder {0}: statusTotals[ServiceStatus.Failed]
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed: {0}"
 msgstr "Mislyktes: {0}"
 
@@ -1070,7 +1070,7 @@ msgstr "Vifter"
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Filter..."
 msgstr "Filter..."
@@ -1110,7 +1110,7 @@ msgid "Full"
 msgstr "Fullt"
 
 #: src/components/containers-table/containers-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Fullscreen"
 msgstr "Fullskjerm"
 
@@ -1258,12 +1258,12 @@ msgstr "Oppsett"
 msgid "Layout width"
 msgstr "Layoutbredde"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Lifecycle"
 msgstr "Livssyklus"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "limit"
 msgstr "grense"
 
@@ -1289,11 +1289,11 @@ msgid "Load Avg"
 msgstr "Snittbelastning"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Load state"
-msgstr "Lastetilstand"
+#~ msgid "Load state"
+#~ msgstr "Lastetilstand"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Loading..."
 msgstr "Laster..."
 
@@ -1315,7 +1315,7 @@ msgstr "Innlogging mislyktes"
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/navbar.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Logs"
 msgstr "Logger"
 
@@ -1333,7 +1333,7 @@ msgstr "Tap"
 msgid "Loss 1h"
 msgstr "Tap 1 h"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Main PID"
 msgstr "Hovedprosess-ID"
 
@@ -1363,18 +1363,18 @@ msgstr "Maks. 1 t"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Memory"
 msgstr "Minne"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory limit"
 msgstr "Minnegrense"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory Peak"
 msgstr "Minne-topp"
 
@@ -1419,8 +1419,8 @@ msgstr "Monteringspunkt"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Name"
 msgstr "Navn"
 
@@ -1468,9 +1468,9 @@ msgstr "Nettverkstrafikk av eksterne nettverksgrensesnitt"
 msgid "Network unit"
 msgstr "Nettverksenhet"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No"
 msgstr "Nei"
 
@@ -1478,12 +1478,12 @@ msgstr "Nei"
 msgid "No detail data for this pool."
 msgstr "Ingen detaljerte data er tilgjengelige for denne poolen."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No logs found."
 msgstr "Ingen logger funnet."
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results found."
 msgstr "Ingen resultater funnet."
 
@@ -1494,7 +1494,7 @@ msgstr "Ingen resultater funnet."
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results."
 msgstr "Ingen resultater."
 
@@ -1760,7 +1760,7 @@ msgstr "Nøyaktig utnyttelse på registrert tidspunkt"
 msgid "Preferred Language"
 msgstr "Foretrukket Språk"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Process started"
 msgstr "Prosess startet"
 
@@ -1824,11 +1824,11 @@ msgstr "Mottatt"
 #: src/components/logs-display.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Refresh"
 msgstr "Oppdater"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Relationships"
 msgstr "Relasjoner"
 
@@ -1840,11 +1840,11 @@ msgstr "Be om engangspassord"
 msgid "Request OTP"
 msgstr "Be om OTP"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Required by"
 msgstr "Påkrevd av"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Requires"
 msgstr "Påkrevd"
 
@@ -1869,7 +1869,7 @@ msgstr "Svar"
 msgid "Response time monitoring from agents."
 msgstr "Overvåking av svartid fra agenter."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Restarts"
 msgstr "Omstarter"
 
@@ -1903,7 +1903,7 @@ msgstr "Forny token"
 msgid "Rows per page"
 msgstr "Rader per side"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Runtime Metrics"
 msgstr "Kjøretidsmålinger"
 
@@ -2031,11 +2031,20 @@ msgstr "Sendt"
 msgid "Serial Number"
 msgstr "Serienummer"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Service Details"
 msgstr "Tjenestedetaljer"
 
+#: src/components/services-table/services-table.tsx
+msgid "Service file"
+msgstr ""
+
+#: src/components/services-table/services-table.tsx
+msgid "Service state"
+msgstr ""
+
 #: src/components/routes/system.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Services"
 msgstr "Tjenester"
@@ -2088,23 +2097,27 @@ msgstr "Sorter Etter"
 msgid "Start Time"
 msgstr "Starttid"
 
+#: src/components/services-table/services-table.tsx
+msgid "Startup state"
+msgstr ""
+
 #. Context: alert state (active or resolved)
 #: src/components/alerts-history-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "State"
 msgstr "Tilstand"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/lib/alerts.ts
 msgid "Status"
 msgstr "Status"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Sub State"
 msgstr "Undertilstand"
 
@@ -2146,8 +2159,8 @@ msgid "System load averages over time"
 msgstr "Systembelastning gjennomsnitt over tid"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Systemd Services"
-msgstr "Systemd-tjenester"
+#~ msgid "Systemd Services"
+#~ msgstr "Systemd-tjenester"
 
 #: src/components/navbar.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -2179,7 +2192,7 @@ msgstr "Mål"
 msgid "target[,protocol[,port[,interval[,server]]]]"
 msgstr ""
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Tasks"
 msgstr "Oppgaver"
 
@@ -2300,15 +2313,15 @@ msgstr "Total tid brukt på lesing/skriving (kan overstige 100 %)"
 #. placeholder {0}: data.length
 #. placeholder {0}: rows.length
 #: src/components/routes/system/package-updates-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Total: {0}"
 msgstr "Totalt: {0}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggered by"
 msgstr "Utløst av"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggers"
 msgstr "Utløsere"
 
@@ -2333,12 +2346,16 @@ msgid "Triggers when an HTTPS certificate nears expiration"
 msgstr "Utløses når et HTTPS-sertifikat nærmer seg utløp"
 
 #: src/lib/alerts.ts
+msgid "Triggers when any monitored service enters the failed state"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when any sensor exceeds a threshold"
 msgstr "Slår inn når hvilken som helst sensor overstiger en grenseverdi"
 
 #: src/lib/alerts.ts
-msgid "Triggers when any systemd service enters the failed state"
-msgstr "Utløses når en systemd-tjeneste går inn i feilet tilstand"
+#~ msgid "Triggers when any systemd service enters the failed state"
+#~ msgstr "Utløses når en systemd-tjeneste går inn i feilet tilstand"
 
 #: src/lib/alerts.ts
 msgid "Triggers when battery charge drops below a threshold"
@@ -2392,8 +2409,8 @@ msgid "Unhealthy"
 msgstr "Usunn"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Unit file"
-msgstr "Enhetsfil"
+#~ msgid "Unit file"
+#~ msgstr "Enhetsfil"
 
 #. Temperature / network units
 #: src/components/routes/settings/general.tsx
@@ -2413,8 +2430,8 @@ msgstr "Universelt token"
 msgid "Unknown"
 msgstr "Ukjent"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Unlimited"
 msgstr "Ubegrenset"
 
@@ -2442,11 +2459,11 @@ msgstr "Oppdater"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Updated"
 msgstr "Oppdatert"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Updated every 10 minutes."
 msgstr "Oppdatert hvert 10. minutt."
 
@@ -2542,7 +2559,7 @@ msgstr "Venter på nok registreringer til å vise"
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."
 msgstr "Vil du hjelpe oss med å gjøre oversettelsene enda bedre? Ta en titt på <0>Crowdin</0> for mer informasjon."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Wants"
 msgstr "Ønsker"
 
@@ -2599,9 +2616,9 @@ msgstr "YAML Oppsett"
 msgid "YAML Configuration"
 msgstr "YAML Konfigurasjon"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Yes"
 msgstr "Ja"
 

@@ -142,13 +142,14 @@ export const alertInfo: Record<string, AlertInfo> = {
     singleDesc: () => `${t`Container`} ${t`Unhealthy`}`,
 
   },
+  // Stored alert name kept for compatibility with existing alert records.
   SystemdFailed: {
     name: () => t`Failed Services`,
     unit: "",
     icon: ServerCrashIcon,
-    desc: () => t`Triggers when any systemd service enters the failed state`,
+    desc: () => t`Triggers when any monitored service enters the failed state`,
     triggeredDesc: () => t`One or more services are in a failed state`,
-    /** Fires on first observation - the agent only polls systemd every 10 minutes */
+    /** Fires on first observation - the agent only polls services every 10 minutes */
     noDuration: true,
     noThreshold: true,
   },

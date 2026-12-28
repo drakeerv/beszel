@@ -67,7 +67,7 @@ func systemdInfoTestHandler(t *testing.T) (http.Handler, string, string, string,
 		"system": record.Id, "name": "private.service", "state": 0, "sub": 1,
 	})
 	require.NoError(t, err)
-	return handler, "/api/beszel/systemd/info?system=" + record.Id + "&service=private.service", ownerToken, otherToken, &requests
+	return handler, "/api/beszel/services/info?system=" + record.Id + "&service=private.service", ownerToken, otherToken, &requests
 }
 
 func TestSystemdInfoCachePolicy(t *testing.T) {

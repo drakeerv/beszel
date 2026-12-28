@@ -156,7 +156,7 @@ msgstr "Aktivno"
 msgid "Active Alerts"
 msgstr "Aktivna opozorila"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Active state"
 msgstr "Aktivno stanje"
 
@@ -198,7 +198,7 @@ msgstr "Prilagodite širino glavne postavitve"
 msgid "Admin"
 msgstr "Administrator"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "After"
 msgstr "Po"
 
@@ -338,15 +338,15 @@ msgstr "Baterija"
 msgid "Battery"
 msgstr "Baterija"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became active"
 msgstr "Postalo aktivno"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became inactive"
 msgstr "Postalo neaktivno"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Before"
 msgstr "Pred"
 
@@ -375,8 +375,8 @@ msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "Biti (Kbps, Mbps, Gbps)"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Boot state"
-msgstr "Stanje zagona"
+#~ msgid "Boot state"
+#~ msgstr "Stanje zagona"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -396,15 +396,15 @@ msgstr "Bajti (KB/s, MB/s, GB/s)"
 msgid "Cache / Buffers"
 msgstr "Predpomnilnik / medpomnilniki"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can reload"
 msgstr "Lahko ponovno naloži"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can start"
 msgstr "Lahko zažene"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can stop"
 msgstr "Lahko ustavi"
 
@@ -415,7 +415,7 @@ msgstr "Lahko ustavi"
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Capabilities"
 msgstr "Zmožnosti"
 
@@ -568,7 +568,7 @@ msgstr "Nastavite spremljanje odzivnega časa s tega agenta."
 msgid "Confirm password"
 msgstr "Potrdite geslo"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Conflicts"
 msgstr "Konflikti"
 
@@ -668,7 +668,7 @@ msgid "Core"
 msgstr "Jedro"
 
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
 msgstr "CPE"
@@ -681,7 +681,7 @@ msgstr "CPU jedra"
 msgid "CPU I/O Wait"
 msgstr "Čakanje CPU na V/I (IOWait)"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "CPU Peak"
 msgstr "Vrhunec CPU"
 
@@ -689,7 +689,7 @@ msgstr "Vrhunec CPU"
 msgid "CPU Steal Time"
 msgstr "Čas CPU, ki ga odvzame hipervizor (Steal)"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "CPU time"
 msgstr "Čas CPU"
 
@@ -788,7 +788,7 @@ msgstr "Izbriši"
 msgid "Delete fingerprint"
 msgstr "Izbriši prstni odtis"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Description"
 msgstr "Opis"
 
@@ -850,7 +850,7 @@ msgid "Docker Network I/O"
 msgstr "Docker I/O mreže"
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Documentation"
 msgstr "Dokumentacija"
 
@@ -950,7 +950,7 @@ msgstr "Prehodni"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Error"
 msgstr "Napaka"
 
@@ -965,7 +965,7 @@ msgstr "Primer:"
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "Preseženo {0}{1} v zadnjih {2, plural, one {# minuti} other {# minutah}}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exec main PID"
 msgstr "Glavni PID izvajanja"
 
@@ -973,7 +973,7 @@ msgstr "Glavni PID izvajanja"
 msgid "Existing systems not defined in <0>config.yml</0> will be deleted. Please make regular backups."
 msgstr "Obstoječi sistemi, ki niso definirani v <0>config.yml</0>, bodo izbrisani. Prosimo, naredite redne varnostne kopije."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exited active"
 msgstr "Izhod aktivno"
 
@@ -1022,8 +1022,8 @@ msgstr "Preverjanje pristnosti ni uspelo"
 msgid "Failed to delete monitors."
 msgstr "Brisanje monitorjev ni uspelo."
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed to load logs."
 msgstr "Nalaganje dnevnikov ni uspelo."
 
@@ -1054,7 +1054,7 @@ msgid "Failed to update monitors."
 msgstr "Posodabljanje monitorjev ni uspelo."
 
 #. placeholder {0}: statusTotals[ServiceStatus.Failed]
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed: {0}"
 msgstr "Neuspešno: {0}"
 
@@ -1070,7 +1070,7 @@ msgstr "Ventilatorji"
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Filter..."
 msgstr "Filtriraj..."
@@ -1110,7 +1110,7 @@ msgid "Full"
 msgstr "Polna"
 
 #: src/components/containers-table/containers-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
@@ -1258,12 +1258,12 @@ msgstr "Postavitev"
 msgid "Layout width"
 msgstr "Širina postavitve"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Lifecycle"
 msgstr "Življenjski cikel"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "limit"
 msgstr "omejitev"
 
@@ -1289,11 +1289,11 @@ msgid "Load Avg"
 msgstr "Povpr. obrem."
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Load state"
-msgstr "Stanje nalaganja"
+#~ msgid "Load state"
+#~ msgstr "Stanje nalaganja"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Loading..."
 msgstr "Nalaganje..."
 
@@ -1315,7 +1315,7 @@ msgstr "Poskus prijave ni uspel"
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/navbar.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Logs"
 msgstr "Dnevniki"
 
@@ -1333,7 +1333,7 @@ msgstr "Izguba"
 msgid "Loss 1h"
 msgstr "Izguba 1 h"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Main PID"
 msgstr "Glavni PID"
 
@@ -1363,18 +1363,18 @@ msgstr "Najv. 1 h"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Memory"
 msgstr "Pomnilnik"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory limit"
 msgstr "Omejitev pomnilnika"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory Peak"
 msgstr "Vrhunec pomnilnika"
 
@@ -1419,8 +1419,8 @@ msgstr "Točka priklopa"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Name"
 msgstr "Naziv"
 
@@ -1468,9 +1468,9 @@ msgstr "Omrežni promet javnih vmesnikov"
 msgid "Network unit"
 msgstr "Enota omrežja"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No"
 msgstr "Ne"
 
@@ -1478,12 +1478,12 @@ msgstr "Ne"
 msgid "No detail data for this pool."
 msgstr "Za ta pool ni podrobnih podatkov."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No logs found."
 msgstr "Ni najdenih dnevnikov."
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results found."
 msgstr "Ni rezultatov."
 
@@ -1494,7 +1494,7 @@ msgstr "Ni rezultatov."
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results."
 msgstr "Ni rezultatov."
 
@@ -1760,7 +1760,7 @@ msgstr "Natančna poraba v zabeleženem času"
 msgid "Preferred Language"
 msgstr "Prednostni jezik"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Process started"
 msgstr "Proces začet"
 
@@ -1824,11 +1824,11 @@ msgstr "Prejeto"
 #: src/components/logs-display.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Refresh"
 msgstr "Osveži"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Relationships"
 msgstr "Razmerja"
 
@@ -1840,11 +1840,11 @@ msgstr "Zahtevaj enkratno geslo"
 msgid "Request OTP"
 msgstr "Zahtevaj OTP"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Required by"
 msgstr "Zahtevano od"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Requires"
 msgstr "Zahteva"
 
@@ -1869,7 +1869,7 @@ msgstr "Odziv"
 msgid "Response time monitoring from agents."
 msgstr "Spremljanje odzivnega časa agentov."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Restarts"
 msgstr "Ponovni zagoni"
 
@@ -1903,7 +1903,7 @@ msgstr "Zavrti žeton"
 msgid "Rows per page"
 msgstr "Vrstic na stran"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Runtime Metrics"
 msgstr "Metrike izvajanja"
 
@@ -2031,11 +2031,20 @@ msgstr "Poslano"
 msgid "Serial Number"
 msgstr "Serijska številka"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Service Details"
 msgstr "Podrobnosti storitve"
 
+#: src/components/services-table/services-table.tsx
+msgid "Service file"
+msgstr ""
+
+#: src/components/services-table/services-table.tsx
+msgid "Service state"
+msgstr ""
+
 #: src/components/routes/system.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Services"
 msgstr "Storitve"
@@ -2088,23 +2097,27 @@ msgstr "Razvrsti po"
 msgid "Start Time"
 msgstr "Čas začetka"
 
+#: src/components/services-table/services-table.tsx
+msgid "Startup state"
+msgstr ""
+
 #. Context: alert state (active or resolved)
 #: src/components/alerts-history-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "State"
 msgstr "Stanje"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/lib/alerts.ts
 msgid "Status"
 msgstr "Stanje"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Sub State"
 msgstr "Podstanje"
 
@@ -2146,8 +2159,8 @@ msgid "System load averages over time"
 msgstr "Sistemske povprečne obremenitve skozi čas"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Systemd Services"
-msgstr "Systemd storitve"
+#~ msgid "Systemd Services"
+#~ msgstr "Systemd storitve"
 
 #: src/components/navbar.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -2179,7 +2192,7 @@ msgstr "Cilj"
 msgid "target[,protocol[,port[,interval[,server]]]]"
 msgstr ""
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Tasks"
 msgstr "Naloge"
 
@@ -2300,15 +2313,15 @@ msgstr "Skupni čas, porabljen za branje/pisanje (lahko preseže 100 %)"
 #. placeholder {0}: data.length
 #. placeholder {0}: rows.length
 #: src/components/routes/system/package-updates-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Total: {0}"
 msgstr "Skupaj: {0}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggered by"
 msgstr "Sproženo z"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggers"
 msgstr "Sprožilci"
 
@@ -2333,12 +2346,16 @@ msgid "Triggers when an HTTPS certificate nears expiration"
 msgstr "Sproži se, ko se potrdilu HTTPS približuje potek veljavnosti"
 
 #: src/lib/alerts.ts
+msgid "Triggers when any monitored service enters the failed state"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when any sensor exceeds a threshold"
 msgstr "Sproži se, ko kateri koli senzor preseže prag"
 
 #: src/lib/alerts.ts
-msgid "Triggers when any systemd service enters the failed state"
-msgstr "Sproži se, ko katera koli storitev systemd preide v stanje napake"
+#~ msgid "Triggers when any systemd service enters the failed state"
+#~ msgstr "Sproži se, ko katera koli storitev systemd preide v stanje napake"
 
 #: src/lib/alerts.ts
 msgid "Triggers when battery charge drops below a threshold"
@@ -2392,8 +2409,8 @@ msgid "Unhealthy"
 msgstr "Nezdrav"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Unit file"
-msgstr "Datoteka enote"
+#~ msgid "Unit file"
+#~ msgstr "Datoteka enote"
 
 #. Temperature / network units
 #: src/components/routes/settings/general.tsx
@@ -2413,8 +2430,8 @@ msgstr "Univerzalni žeton"
 msgid "Unknown"
 msgstr "Neznana"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Unlimited"
 msgstr "Neomejeno"
 
@@ -2442,11 +2459,11 @@ msgstr "Posodobi"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Updated"
 msgstr "Posodobljeno"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Updated every 10 minutes."
 msgstr "Posodobljeno vsakih 10 minut."
 
@@ -2542,7 +2559,7 @@ msgstr "Čakam na dovolj zapisov za prikaz"
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."
 msgstr "Ali nam želite pomagati, da bomo naše prevode še izboljšali? Za več podrobnosti si oglejte <0>Crowdin</0>."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Wants"
 msgstr "Zahteva"
 
@@ -2599,9 +2616,9 @@ msgstr "YAML nastaviitev"
 msgid "YAML Configuration"
 msgstr "YAML nastavitev"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Yes"
 msgstr "Da"
 

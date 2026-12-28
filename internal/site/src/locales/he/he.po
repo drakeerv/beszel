@@ -156,7 +156,7 @@ msgstr "פעיל"
 msgid "Active Alerts"
 msgstr "התראות פעילות"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Active state"
 msgstr "מצב פעיל"
 
@@ -198,7 +198,7 @@ msgstr "התאם את רוחב הפריסה הראשית"
 msgid "Admin"
 msgstr "מנהל"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "After"
 msgstr "אחרי"
 
@@ -338,15 +338,15 @@ msgstr "סוללה"
 msgid "Battery"
 msgstr "סוללה"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became active"
 msgstr "הפך לפעיל"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became inactive"
 msgstr "הפך ללא פעיל"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Before"
 msgstr "לפני"
 
@@ -375,8 +375,8 @@ msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "ביטים (Kbps, Mbps, Gbps)"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Boot state"
-msgstr "מצב אתחול"
+#~ msgid "Boot state"
+#~ msgstr "מצב אתחול"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -396,15 +396,15 @@ msgstr "בתים (KB/s, MB/s, GB/s)"
 msgid "Cache / Buffers"
 msgstr "מטמון / חוצצים"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can reload"
 msgstr "יכול לטעון מחדש"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can start"
 msgstr "יכול להתחיל"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can stop"
 msgstr "יכול לעצור"
 
@@ -415,7 +415,7 @@ msgstr "יכול לעצור"
 msgid "Cancel"
 msgstr "ביטול"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Capabilities"
 msgstr "יכולות"
 
@@ -568,7 +568,7 @@ msgstr "הגדר ניטור תגובות מסוכן זה."
 msgid "Confirm password"
 msgstr "אשר סיסמה"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Conflicts"
 msgstr "התנגשויות"
 
@@ -668,7 +668,7 @@ msgid "Core"
 msgstr "ליבה"
 
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
 msgstr "CPU"
@@ -681,7 +681,7 @@ msgstr "ליבות CPU"
 msgid "CPU I/O Wait"
 msgstr "זמן המתנת קלט/פלט של המעבד (IOWait)"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "CPU Peak"
 msgstr "שיא CPU"
 
@@ -689,7 +689,7 @@ msgstr "שיא CPU"
 msgid "CPU Steal Time"
 msgstr "זמן מעבד גנוב (Steal)"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "CPU time"
 msgstr "זמן CPU"
 
@@ -788,7 +788,7 @@ msgstr "מחק"
 msgid "Delete fingerprint"
 msgstr "מחק טביעת אצבע"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Description"
 msgstr "תיאור"
 
@@ -850,7 +850,7 @@ msgid "Docker Network I/O"
 msgstr "I/O של רשת Docker"
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Documentation"
 msgstr "תיעוד"
 
@@ -950,7 +950,7 @@ msgstr "זמני"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Error"
 msgstr "שגיאה"
 
@@ -965,7 +965,7 @@ msgstr "דוגמה:"
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "עלה על {0}{1} ב{2, plural, one {דקה האחרונה} other {-# הדקות האחרונות}}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exec main PID"
 msgstr "PID ראשי של Exec"
 
@@ -973,7 +973,7 @@ msgstr "PID ראשי של Exec"
 msgid "Existing systems not defined in <0>config.yml</0> will be deleted. Please make regular backups."
 msgstr "מערכות קיימות שלא מוגדרות ב-<0>config.yml</0> יימחקו. אנא בצע גיבויים באופן קבוע."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exited active"
 msgstr "יצא פעיל"
 
@@ -1022,8 +1022,8 @@ msgstr "אימות נכשל"
 msgid "Failed to delete monitors."
 msgstr "מחיקת המנטרים נכשלה."
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed to load logs."
 msgstr "טעינת היומנים נכשלה."
 
@@ -1054,7 +1054,7 @@ msgid "Failed to update monitors."
 msgstr "עדכון המנטרים נכשל."
 
 #. placeholder {0}: statusTotals[ServiceStatus.Failed]
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed: {0}"
 msgstr "נכשל: {0}"
 
@@ -1070,7 +1070,7 @@ msgstr "מאווררים"
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Filter..."
 msgstr "סנן..."
@@ -1110,7 +1110,7 @@ msgid "Full"
 msgstr "מלא"
 
 #: src/components/containers-table/containers-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Fullscreen"
 msgstr "מסך מלא"
 
@@ -1258,12 +1258,12 @@ msgstr "פריסה"
 msgid "Layout width"
 msgstr "רוחב פריסה"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Lifecycle"
 msgstr "מחזור חיים"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "limit"
 msgstr "גבול"
 
@@ -1289,11 +1289,11 @@ msgid "Load Avg"
 msgstr "ממוצע עומס"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Load state"
-msgstr "מצב עומס"
+#~ msgid "Load state"
+#~ msgstr "מצב עומס"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Loading..."
 msgstr "טוען..."
 
@@ -1315,7 +1315,7 @@ msgstr "ניסיון התחברות נכשל"
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/navbar.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Logs"
 msgstr "יומנים"
 
@@ -1333,7 +1333,7 @@ msgstr "אובדן"
 msgid "Loss 1h"
 msgstr "אובדן שעה אחת"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Main PID"
 msgstr "PID ראשי"
 
@@ -1363,18 +1363,18 @@ msgstr "מקסימום שעה אחת"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Memory"
 msgstr "זיכרון"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory limit"
 msgstr "גבול זיכרון"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory Peak"
 msgstr "שיא זיכרון"
 
@@ -1419,8 +1419,8 @@ msgstr "נקודת עגינה"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Name"
 msgstr "שם"
 
@@ -1468,9 +1468,9 @@ msgstr "תעבורת רשת של ממשקים ציבוריים"
 msgid "Network unit"
 msgstr "יחידת רשת"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No"
 msgstr "לא"
 
@@ -1478,12 +1478,12 @@ msgstr "לא"
 msgid "No detail data for this pool."
 msgstr "אין נתונים מפורטים עבור מאגר זה."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No logs found."
 msgstr "לא נמצאו יומנים."
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results found."
 msgstr "לא נמצאו תוצאות."
 
@@ -1494,7 +1494,7 @@ msgstr "לא נמצאו תוצאות."
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results."
 msgstr "אין תוצאות."
 
@@ -1760,7 +1760,7 @@ msgstr "ניצול מדויק בזמן הרשום"
 msgid "Preferred Language"
 msgstr "שפה מועדפת"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Process started"
 msgstr "תהליך התחיל"
 
@@ -1824,11 +1824,11 @@ msgstr "התקבל"
 #: src/components/logs-display.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Refresh"
 msgstr "רענן"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Relationships"
 msgstr "קשרים"
 
@@ -1840,11 +1840,11 @@ msgstr "בקש סיסמה חד-פעמית"
 msgid "Request OTP"
 msgstr "בקש OTP"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Required by"
 msgstr "נדרש על ידי"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Requires"
 msgstr "דורש"
 
@@ -1869,7 +1869,7 @@ msgstr "תגובה"
 msgid "Response time monitoring from agents."
 msgstr "ניטור זמן תגובה מסוכנים."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Restarts"
 msgstr "הפעלות מחדש"
 
@@ -1903,7 +1903,7 @@ msgstr "סובב token"
 msgid "Rows per page"
 msgstr "שורות לעמוד"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Runtime Metrics"
 msgstr "מדדי זמן ריצה"
 
@@ -2031,11 +2031,20 @@ msgstr "נשלח"
 msgid "Serial Number"
 msgstr "מספר סידורי"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Service Details"
 msgstr "פרטי שירות"
 
+#: src/components/services-table/services-table.tsx
+msgid "Service file"
+msgstr ""
+
+#: src/components/services-table/services-table.tsx
+msgid "Service state"
+msgstr ""
+
 #: src/components/routes/system.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Services"
 msgstr "שירותים"
@@ -2088,23 +2097,27 @@ msgstr "מיין לפי"
 msgid "Start Time"
 msgstr "זמן התחלה"
 
+#: src/components/services-table/services-table.tsx
+msgid "Startup state"
+msgstr ""
+
 #. Context: alert state (active or resolved)
 #: src/components/alerts-history-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "State"
 msgstr "מצב"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/lib/alerts.ts
 msgid "Status"
 msgstr "סטטוס"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Sub State"
 msgstr "מצב משני"
 
@@ -2146,8 +2159,8 @@ msgid "System load averages over time"
 msgstr "ממוצעי עומס מערכת לאורך זמן"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Systemd Services"
-msgstr "שירותי Systemd"
+#~ msgid "Systemd Services"
+#~ msgstr "שירותי Systemd"
 
 #: src/components/navbar.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -2179,7 +2192,7 @@ msgstr "יעד"
 msgid "target[,protocol[,port[,interval[,server]]]]"
 msgstr ""
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Tasks"
 msgstr "משימות"
 
@@ -2300,15 +2313,15 @@ msgstr "הזמן הכולל שהושקע בקריאה/כתיבה (יכול לח�
 #. placeholder {0}: data.length
 #. placeholder {0}: rows.length
 #: src/components/routes/system/package-updates-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Total: {0}"
 msgstr "סה\"כ: {0}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggered by"
 msgstr "הופעל על ידי"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggers"
 msgstr "מפעילים"
 
@@ -2333,12 +2346,16 @@ msgid "Triggers when an HTTPS certificate nears expiration"
 msgstr "מופעל כאשר אישור HTTPS מתקרב לתפוגה"
 
 #: src/lib/alerts.ts
+msgid "Triggers when any monitored service enters the failed state"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when any sensor exceeds a threshold"
 msgstr "מופעל כאשר כל חיישן עולה על סף"
 
 #: src/lib/alerts.ts
-msgid "Triggers when any systemd service enters the failed state"
-msgstr "מופעל כאשר שירות systemd כלשהו נכנס למצב כשל"
+#~ msgid "Triggers when any systemd service enters the failed state"
+#~ msgstr "מופעל כאשר שירות systemd כלשהו נכנס למצב כשל"
 
 #: src/lib/alerts.ts
 msgid "Triggers when battery charge drops below a threshold"
@@ -2392,8 +2409,8 @@ msgid "Unhealthy"
 msgstr "לא תקין"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Unit file"
-msgstr "קובץ יחידה"
+#~ msgid "Unit file"
+#~ msgstr "קובץ יחידה"
 
 #. Temperature / network units
 #: src/components/routes/settings/general.tsx
@@ -2413,8 +2430,8 @@ msgstr "token אוניברסלי"
 msgid "Unknown"
 msgstr "לא ידוע"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Unlimited"
 msgstr "ללא הגבלה"
 
@@ -2442,11 +2459,11 @@ msgstr "עדכן"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Updated"
 msgstr "עודכן"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Updated every 10 minutes."
 msgstr "מתעדכן כל 10 דקות."
 
@@ -2542,7 +2559,7 @@ msgstr "ממתין לרשומות מספיקות לתצוגה"
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."
 msgstr "רוצה לעזור לשפר את התרגומים שלנו? בדוק <0>Crowdin</0> לפרטים."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Wants"
 msgstr "רוצה"
 
@@ -2599,9 +2616,9 @@ msgstr "תצורת YAML"
 msgid "YAML Configuration"
 msgstr "תצורת YAML"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Yes"
 msgstr "כן"
 

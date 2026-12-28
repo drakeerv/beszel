@@ -1,7 +1,7 @@
 import type { Column, ColumnDef } from "@tanstack/react-table"
 import { Button } from "@/components/ui/button"
 import { cn, decimalString, formatBytes, hourWithSeconds } from "@/lib/utils"
-import type { SystemdRecord } from "@/types"
+import type { ServiceRecord } from "@/types"
 import { ServiceStatus, ServiceStatusLabels, ServiceSubState, ServiceSubStateLabels } from "@/lib/enums"
 import {
 	ActivityIcon,
@@ -30,7 +30,7 @@ function getSubStateColor(subState: ServiceSubState) {
 }
 
 
-export const systemdTableCols: ColumnDef<SystemdRecord>[] = [
+export const serviceTableCols: ColumnDef<ServiceRecord>[] = [
 	{
 		id: "name",
 		sortingFn: (a, b) => a.original.name.localeCompare(b.original.name),
@@ -169,7 +169,7 @@ export const systemdTableCols: ColumnDef<SystemdRecord>[] = [
 	},
 ]
 
-function HeaderButton({ column, name, Icon }: { column: Column<SystemdRecord>; name: string; Icon: React.ElementType }) {
+function HeaderButton({ column, name, Icon }: { column: Column<ServiceRecord>; name: string; Icon: React.ElementType }) {
 	const isSorted = column.getIsSorted()
 	return (
 		<Button

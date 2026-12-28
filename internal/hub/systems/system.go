@@ -871,8 +871,9 @@ func (sys *System) FetchContainerLogsFromAgent(containerID string) (string, erro
 	return result, err
 }
 
-// FetchSystemdInfoFromAgent fetches detailed systemd service information from the agent
-func (sys *System) FetchSystemdInfoFromAgent(serviceName string) (systemd.ServiceDetails, error) {
+// FetchServiceInfoFromAgent fetches detailed information for a monitored service from the agent.
+// The wire action is still named GetSystemdInfo upstream; agents answer it for any supported backend.
+func (sys *System) FetchServiceInfoFromAgent(serviceName string) (systemd.ServiceDetails, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	var result systemd.ServiceDetails
@@ -880,8 +881,9 @@ func (sys *System) FetchSystemdInfoFromAgent(serviceName string) (systemd.Servic
 	return result, err
 }
 
-// FetchSystemdLogsFromAgent fetches recent journal entries for a systemd service from the agent.
-func (sys *System) FetchSystemdLogsFromAgent(serviceName string) (string, error) {
+// FetchServiceLogsFromAgent fetches recent logs for a monitored service from the agent.
+// The wire action is still named GetSystemdLogs upstream; agents answer it for any supported backend.
+func (sys *System) FetchServiceLogsFromAgent(serviceName string) (string, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	var result string

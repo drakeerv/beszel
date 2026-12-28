@@ -50,7 +50,7 @@ export function LogsTimestampToggle({ className }: { className?: string }) {
 	)
 }
 
-// Shared by Docker and systemd service sheets so logs behave identically.
+// Shared by Docker and service sheets so logs behave identically.
 export function LogsDisplay({ logsDisplay, containerRef }: LogsDisplayProps) {
 	const showTimestamps = useStore($showLogTimestamps)
 	return (

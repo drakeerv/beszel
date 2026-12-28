@@ -212,10 +212,13 @@ func (h *Hub) registerApiRoutes(se *core.ServeEvent) error {
 	apiAuth.POST("/smart/refresh", h.refreshSmartData).BindFunc(excludeReadOnlyRole)
 	// refresh ZFS pool details for a system
 	apiAuth.POST("/zfs/refresh", h.refreshZfsData).BindFunc(excludeReadOnlyRole)
-	// get systemd service details
-	apiAuth.GET("/systemd/info", h.getSystemdInfo)
-	// get recent logs for a systemd service
-	apiAuth.GET("/systemd/logs", h.getSystemdLogs)
+	// get monitored service details (generic across systemd, OpenRC, procd, rc.d, QNAP)
+	apiAuth.GET("/services/info", h.getServiceInfo)
+	// get recent logs for a monitored service
+	apiAuth.GET("/services/logs", h.getServiceLogs)
+	// legacy aliases kept for older clients
+	apiAuth.GET("/systemd/info", h.getServiceInfo)
+	apiAuth.GET("/systemd/logs", h.getServiceLogs)
 	// get pending package updates
 	apiAuth.GET("/package-updates", h.getPackageUpdates)
 	// /containers routes
@@ -455,8 +458,8 @@ func (h *Hub) getContainerInfo(e *core.RequestEvent) error {
 	}, "info")
 }
 
-// getSystemdInfo handles GET /api/beszel/systemd/info requests
-func (h *Hub) getSystemdInfo(e *core.RequestEvent) error {
+// getServiceInfo handles GET /api/beszel/services/info requests
+func (h *Hub) getServiceInfo(e *core.RequestEvent) error {
 	query := e.Request.URL.Query()
 	systemID := query.Get("system")
 	serviceName := query.Get("service")
@@ -468,7 +471,7 @@ func (h *Hub) getSystemdInfo(e *core.RequestEvent) error {
 	if err != nil || !system.HasUser(e.App, e.Auth) {
 		return e.NotFoundError("", nil)
 	}
-	// verify service exists before fetching details
+	// verify service exists before fetching details (legacy collection name)
 	_, err = e.App.FindFirstRecordByFilter("systemd_services", "system = {:system} && name = {:name}", dbx.Params{
 		"system": systemID,
 		"name":   serviceName,
@@ -476,7 +479,7 @@ func (h *Hub) getSystemdInfo(e *core.RequestEvent) error {
 	if err != nil {
 		return e.NotFoundError("", err)
 	}
-	details, err := system.FetchSystemdInfoFromAgent(serviceName)
+	details, err := system.FetchServiceInfoFromAgent(serviceName)
 	if err != nil {
 		return e.InternalServerError("", err)
 	}
@@ -485,8 +488,8 @@ func (h *Hub) getSystemdInfo(e *core.RequestEvent) error {
 	return e.JSON(http.StatusOK, map[string]any{"details": details})
 }
 
-// getSystemdLogs handles GET /api/beszel/systemd/logs requests.
-func (h *Hub) getSystemdLogs(e *core.RequestEvent) error {
+// getServiceLogs handles GET /api/beszel/services/logs requests.
+func (h *Hub) getServiceLogs(e *core.RequestEvent) error {
 	query := e.Request.URL.Query()
 	systemID := query.Get("system")
 	serviceName := query.Get("service")
@@ -512,17 +515,17 @@ func (h *Hub) getSystemdLogs(e *core.RequestEvent) error {
 		return e.NotFoundError("", err)
 	}
 	var info struct {
-		SystemdLogs bool `json:"jl"`
+		ServiceLogs bool `json:"jl"`
 	}
 	if err := systemRecord.UnmarshalJSONField("info", &info); err != nil {
-		e.App.Logger().Error("failed to unmarshal system info for systemd logs", "system", systemID, "err", err)
+		e.App.Logger().Error("failed to unmarshal system info for service logs", "system", systemID, "err", err)
 		return e.JSON(http.StatusOK, map[string]string{"logs": ""})
 	}
-	if !info.SystemdLogs {
+	if !info.ServiceLogs {
 		return e.JSON(http.StatusOK, map[string]string{"logs": ""})
 	}
 
-	logs, err := system.FetchSystemdLogsFromAgent(serviceName)
+	logs, err := system.FetchServiceLogsFromAgent(serviceName)
 	if err != nil {
 		return e.InternalServerError("", err)
 	}

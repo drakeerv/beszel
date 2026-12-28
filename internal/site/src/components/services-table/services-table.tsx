@@ -16,7 +16,7 @@ import {
 import { LoaderCircleIcon, MaximizeIcon, RefreshCwIcon } from "lucide-react"
 import { listenKeys } from "nanostores"
 import { memo, type ReactNode, useEffect, useMemo, useRef, useState } from "react"
-import { getStatusColor, systemdTableCols } from "@/components/systemd-table/systemd-table-columns"
+import { getStatusColor, serviceTableCols } from "@/components/services-table/services-table-columns"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Card, CardHeader, CardTitle } from "@/components/ui/card"
 import { DataTablePagination, usePagination } from "@/components/ui/data-table-pagination"
@@ -29,15 +29,17 @@ import { pb } from "@/lib/api"
 import { ServiceStatus, ServiceStatusLabels, type ServiceSubState, ServiceSubStateLabels } from "@/lib/enums"
 import { $allSystemsById } from "@/lib/stores"
 import { cn, decimalString, formatBytes, useBrowserStorage } from "@/lib/utils"
-import type { SystemdRecord, SystemdServiceDetails } from "@/types"
+import type { ServiceRecord, ServiceDetails } from "@/types"
 import { Separator } from "../ui/separator"
 
 const syntaxTheme = "github-dark-dimmed"
+// Legacy collection name kept for existing database compatibility.
+const SERVICE_RECORDS_COLLECTION = "systemd_services"
 
-async function getSystemdLogsHtml(systemId: string, serviceName: string): Promise<string> {
+async function getServiceLogsHtml(systemId: string, serviceName: string): Promise<string> {
 	const [{ highlighter }, { logs }] = await Promise.all([
 		import("@/lib/shiki"),
-		pb.send<{ logs: string }>("/api/beszel/systemd/logs", {
+		pb.send<{ logs: string }>("/api/beszel/services/logs", {
 			requestKey: null,
 			query: { system: systemId, service: serviceName },
 		}),
@@ -51,9 +53,9 @@ async function getSystemdLogsHtml(systemId: string, serviceName: string): Promis
 		: ""
 }
 
-export default function SystemdTable({ systemId }: { systemId?: string }) {
+export default function ServicesTable({ systemId }: { systemId?: string }) {
 	const loadTime = Date.now()
-	const [data, setData] = useState<SystemdRecord[]>([])
+	const [data, setData] = useState<ServiceRecord[]>([])
 	const [sorting, setSorting] = useBrowserStorage<SortingState>(
 		`sort-sd-${systemId ? 1 : 0}`,
 		[{ id: systemId ? "name" : "system", desc: false }],
@@ -74,7 +76,7 @@ export default function SystemdTable({ systemId }: { systemId?: string }) {
 		const lastUpdated = data[0]?.updated ?? 0
 
 		function fetchData(systemId?: string) {
-			pb.collection<SystemdRecord>("systemd_services")
+			pb.collection<ServiceRecord>(SERVICE_RECORDS_COLLECTION)
 				.getList(0, 2000, {
 					fields: "name,state,sub,cpu,cpuPeak,memory,memPeak,updated",
 					filter: systemId ? pb.filter("system={:system}", { system: systemId }) : undefined,
@@ -84,16 +86,16 @@ export default function SystemdTable({ systemId }: { systemId?: string }) {
 						items.length &&
 						setData((curItems) => {
 							const lastUpdated = Math.max(items[0].updated, items.at(-1)?.updated ?? 0)
-							const systemdNames = new Set()
-							const newItems: SystemdRecord[] = []
+							const serviceNames = new Set()
+							const newItems: ServiceRecord[] = []
 							for (const item of items) {
 								if (Math.abs(lastUpdated - item.updated) < 70_000) {
-									systemdNames.add(item.name)
+									serviceNames.add(item.name)
 									newItems.push(item)
 								}
 							}
 							for (const item of curItems) {
-								if (!systemdNames.has(item.name) && lastUpdated - item.updated < 70_000) {
+								if (!serviceNames.has(item.name) && lastUpdated - item.updated < 70_000) {
 									newItems.push(item)
 								}
 							}
@@ -127,8 +129,8 @@ export default function SystemdTable({ systemId }: { systemId?: string }) {
 
 	const table = useReactTable({
 		data,
-		// columns: systemdTableCols.filter((col) => (systemId ? col.id !== "system" : true)),
-		columns: systemdTableCols,
+		// columns: serviceTableCols.filter((col) => (systemId ? col.id !== "system" : true)),
+		columns: serviceTableCols,
 		getCoreRowModel: getCoreRowModel(),
 		getSortedRowModel: getSortedRowModel(),
 		getFilteredRowModel: getFilteredRowModel(),
@@ -193,7 +195,7 @@ export default function SystemdTable({ systemId }: { systemId?: string }) {
 				<div className="grid md:flex gap-x-5 gap-y-3 w-full items-end">
 					<div className="px-2 sm:px-1">
 						<CardTitle className="mb-2">
-							<Trans>Systemd Services</Trans>
+							<Trans>Services</Trans>
 						</CardTitle>
 						<div className="text-sm text-muted-foreground flex items-center flex-wrap">
 							<Trans>Total: {data.length}</Trans>
@@ -212,28 +214,28 @@ export default function SystemdTable({ systemId }: { systemId?: string }) {
 				</div>
 			</CardHeader>
 			<div className="rounded-md">
-				<AllSystemdTable table={table} rows={rows} colLength={visibleColumns.length} systemId={systemId} />
+				<AllServicesTable table={table} rows={rows} colLength={visibleColumns.length} systemId={systemId} />
 			</div>
 			<DataTablePagination table={table} showSelected={false} />
 		</Card>
 	)
 }
 
-const AllSystemdTable = memo(function AllSystemdTable({
+const AllServicesTable = memo(function AllServicesTable({
 	table,
 	rows,
 	colLength,
 	systemId,
 }: {
-	table: TableType<SystemdRecord>
-	rows: Row<SystemdRecord>[]
+	table: TableType<ServiceRecord>
+	rows: Row<ServiceRecord>[]
 	colLength: number
 	systemId?: string
 }) {
-	const activeService = useRef<SystemdRecord | null>(null)
+	const activeService = useRef<ServiceRecord | null>(null)
 	const [sheetOpen, setSheetOpen] = useState(false)
 	const [sheetSession, setSheetSession] = useState(0)
-	const openSheet = (service: SystemdRecord) => {
+	const openSheet = (service: ServiceRecord) => {
 		activeService.current = service
 		setSheetSession((session) => session + 1)
 		setSheetOpen(true)
@@ -242,10 +244,10 @@ const AllSystemdTable = memo(function AllSystemdTable({
 	return (
 		<div className="max-w-full relative overflow-auto border rounded-md">
 			<table className="text-sm w-full h-full text-nowrap">
-				<SystemdTableHead table={table} />
+				<ServiceTableHead table={table} />
 				<TableBody>
 					{rows.length ? (
-						rows.map((row) => <SystemdTableRow key={row.id} row={row} openSheet={openSheet} />)
+						rows.map((row) => <ServiceTableRow key={row.id} row={row} openSheet={openSheet} />)
 					) : (
 						<TableRow>
 							<TableCell colSpan={colLength} className="h-37 text-center pointer-events-none">
@@ -255,7 +257,7 @@ const AllSystemdTable = memo(function AllSystemdTable({
 					)}
 				</TableBody>
 			</table>
-			<SystemdSheet
+			<ServiceSheet
 				key={sheetSession}
 				sheetOpen={sheetOpen}
 				setSheetOpen={setSheetOpen}
@@ -266,7 +268,7 @@ const AllSystemdTable = memo(function AllSystemdTable({
 	)
 })
 
-function SystemdSheet({
+function ServiceSheet({
 	sheetOpen,
 	setSheetOpen,
 	activeService,
@@ -274,13 +276,13 @@ function SystemdSheet({
 }: {
 	sheetOpen: boolean
 	setSheetOpen: (open: boolean) => void
-	activeService: React.RefObject<SystemdRecord | null>
+	activeService: React.RefObject<ServiceRecord | null>
 	systemId?: string
 }) {
 	const service = activeService.current
 	const targetSystemId = systemId ?? service?.system
 	const canReadLogs = !!targetSystemId && !!$allSystemsById.get()[targetSystemId]?.info?.jl
-	const [details, setDetails] = useState<SystemdServiceDetails | null>(null)
+	const [details, setDetails] = useState<ServiceDetails | null>(null)
 	const [isLoading, setIsLoading] = useState(false)
 	const [error, setError] = useState<string | null>(null)
 	const [logs, setLogs] = useState("")
@@ -307,7 +309,7 @@ function SystemdSheet({
 		setDetails(null)
 		setIsLoading(true)
 
-		pb.send<{ details: SystemdServiceDetails }>("/api/beszel/systemd/info", {
+		pb.send<{ details: ServiceDetails }>("/api/beszel/services/info", {
 			query: {
 				system: targetSystemId,
 				service: service.name,
@@ -345,7 +347,7 @@ function SystemdSheet({
 		setLogsStatus(logs ? "ready" : "loading")
 		setIsLoadingLogs(true)
 		try {
-			const logs = await getSystemdLogsHtml(targetSystemId, service.name)
+			const logs = await getServiceLogsHtml(targetSystemId, service.name)
 			if (requestId !== logsRequestId.current) return
 			setLogs(logs)
 			setLogsStatus(logs ? "ready" : "empty")
@@ -434,7 +436,7 @@ function SystemdSheet({
 
 	const formatTimestamp = (timestamp?: number) => {
 		if (!timestamp) return undefined
-		// systemd timestamps are in microseconds, convert to milliseconds for JavaScript Date
+		// Service timestamps may be in microseconds, convert to milliseconds for JavaScript Date
 		const date = new Date(timestamp / 1000)
 		if (Number.isNaN(date.getTime())) return undefined
 		return date.toLocaleString()
@@ -480,7 +482,7 @@ function SystemdSheet({
 	const activeEnterTimestamp = formatTimestamp(details?.ActiveEnterTimestamp)
 	const activeExitTimestamp = formatTimestamp(details?.ActiveExitTimestamp)
 	const inactiveEnterTimestamp = formatTimestamp(details?.InactiveEnterTimestamp)
-	const execMainStartTimestamp = undefined // Property not available in current systemd interface
+	const execMainStartTimestamp = undefined // Property not available in the current service interface
 
 	const renderRow = (key: string, label: ReactNode, value?: ReactNode, alwaysShow = false) => {
 		if (!alwaysShow && (value === undefined || value === null || value === "")) {
@@ -575,10 +577,10 @@ function SystemdSheet({
 								<tbody>
 									{renderRow("name", t`Name`, service.name, true)}
 									{renderRow("description", t`Description`, details?.Description, true)}
-									{renderRow("loadState", t`Load state`, details?.LoadState, true)}
+									{renderRow("loadState", t`Service state`, details?.LoadState, true)}
 									{renderRow(
 										"bootState",
-										t`Boot state`,
+										t`Startup state`,
 										<div className="flex items-center">
 											{details?.UnitFileState}
 											{details?.UnitFilePreset && (
@@ -587,7 +589,7 @@ function SystemdSheet({
 										</div>,
 										true
 									)}
-									{renderRow("unitFile", t`Unit file`, details?.FragmentPath, true)}
+									{renderRow("unitFile", t`Service file`, details?.FragmentPath, true)}
 									{renderRow("active", t`Active state`, activeStateValue, true)}
 									{renderRow("status", t`Status`, statusTextValue, true)}
 									{renderRow(
@@ -725,7 +727,7 @@ function SystemdSheet({
 	)
 }
 
-function SystemdTableHead({ table }: { table: TableType<SystemdRecord> }) {
+function ServiceTableHead({ table }: { table: TableType<ServiceRecord> }) {
 	return (
 		<TableHeader className="sticky top-0 z-50 w-full border-b-2">
 			{table.getHeaderGroups().map((headerGroup) => (
@@ -743,12 +745,12 @@ function SystemdTableHead({ table }: { table: TableType<SystemdRecord> }) {
 	)
 }
 
-const SystemdTableRow = memo(function SystemdTableRow({
+const ServiceTableRow = memo(function ServiceTableRow({
 	row,
 	openSheet,
 }: {
-	row: Row<SystemdRecord>
-	openSheet: (service: SystemdRecord) => void
+	row: Row<ServiceRecord>
+	openSheet: (service: ServiceRecord) => void
 }) {
 	return (
 		<TableRow

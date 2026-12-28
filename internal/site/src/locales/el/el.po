@@ -156,7 +156,7 @@ msgstr "Ενεργό"
 msgid "Active Alerts"
 msgstr "Ενεργές ειδοποιήσεις"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Active state"
 msgstr "Ενεργή κατάσταση"
 
@@ -198,7 +198,7 @@ msgstr "Προσαρμόστε το πλάτος της κύριας διάτα�
 msgid "Admin"
 msgstr "Διαχειριστής"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "After"
 msgstr "Μετά"
 
@@ -338,15 +338,15 @@ msgstr "Μπατ."
 msgid "Battery"
 msgstr "Μπαταρία"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became active"
 msgstr "Έγινε ενεργό"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became inactive"
 msgstr "Έγινε ανενεργό"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Before"
 msgstr "Πριν"
 
@@ -375,8 +375,8 @@ msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "Bit (Kbps, Mbps, Gbps)"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Boot state"
-msgstr "Κατάσταση εκκίνησης"
+#~ msgid "Boot state"
+#~ msgstr "Κατάσταση εκκίνησης"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -396,15 +396,15 @@ msgstr "Byte (KB/s, MB/s, GB/s)"
 msgid "Cache / Buffers"
 msgstr "Cache / Buffer"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can reload"
 msgstr "Δυνατότητα επαναφόρτωσης"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can start"
 msgstr "Δυνατότητα εκκίνησης"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can stop"
 msgstr "Δυνατότητα διακοπής"
 
@@ -415,7 +415,7 @@ msgstr "Δυνατότητα διακοπής"
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Capabilities"
 msgstr "Δυνατότητες"
 
@@ -568,7 +568,7 @@ msgstr "Διαμορφώστε την παρακολούθηση απόκρισ�
 msgid "Confirm password"
 msgstr "Επιβεβαίωση κωδικού πρόσβασης"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Conflicts"
 msgstr "Διενέξεις"
 
@@ -668,7 +668,7 @@ msgid "Core"
 msgstr "Βασικά"
 
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
 msgstr "CPU"
@@ -681,7 +681,7 @@ msgstr "Πυρήνες CPU"
 msgid "CPU I/O Wait"
 msgstr "Χρόνος αναμονής I/O CPU"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "CPU Peak"
 msgstr "Μέγιστη CPU"
 
@@ -689,7 +689,7 @@ msgstr "Μέγιστη CPU"
 msgid "CPU Steal Time"
 msgstr "Χρόνος κλοπής CPU"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "CPU time"
 msgstr "Χρόνος CPU"
 
@@ -788,7 +788,7 @@ msgstr "Διαγραφή"
 msgid "Delete fingerprint"
 msgstr "Διαγραφή αποτυπώματος"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Description"
 msgstr "Περιγραφή"
 
@@ -850,7 +850,7 @@ msgid "Docker Network I/O"
 msgstr "I/O δικτύου Docker"
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Documentation"
 msgstr "Τεκμηρίωση"
 
@@ -950,7 +950,7 @@ msgstr "Προσωρινό"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Error"
 msgstr "Σφάλμα"
 
@@ -965,7 +965,7 @@ msgstr "Παράδειγμα:"
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "Υπερβαίνει {0}{1} {2, plural, one {στο τελευταίο # λεπτό} other {στα τελευταία # λεπτά}}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exec main PID"
 msgstr "Κύριο PID εκτέλεσης"
 
@@ -973,7 +973,7 @@ msgstr "Κύριο PID εκτέλεσης"
 msgid "Existing systems not defined in <0>config.yml</0> will be deleted. Please make regular backups."
 msgstr "Τα υπάρχοντα συστήματα που δεν ορίζονται στο <0>config.yml</0> θα διαγραφούν. Δημιουργείτε τακτικά αντίγραφα ασφαλείας."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exited active"
 msgstr "Ενεργό μετά την έξοδο"
 
@@ -1022,8 +1022,8 @@ msgstr "Η ταυτοποίηση απέτυχε"
 msgid "Failed to delete monitors."
 msgstr "Η διαγραφή των monitors απέτυχε."
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed to load logs."
 msgstr "Αποτυχία φόρτωσης των αρχείων καταγραφής."
 
@@ -1054,7 +1054,7 @@ msgid "Failed to update monitors."
 msgstr "Η ενημέρωση των monitors απέτυχε."
 
 #. placeholder {0}: statusTotals[ServiceStatus.Failed]
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed: {0}"
 msgstr "Απέτυχαν: {0}"
 
@@ -1070,7 +1070,7 @@ msgstr "Ανεμιστήρες"
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Filter..."
 msgstr "Φίλτρο..."
@@ -1110,7 +1110,7 @@ msgid "Full"
 msgstr "Πλήρες"
 
 #: src/components/containers-table/containers-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Fullscreen"
 msgstr "Πλήρης οθόνη"
 
@@ -1258,12 +1258,12 @@ msgstr "Διάταξη"
 msgid "Layout width"
 msgstr "Πλάτος διάταξης"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Lifecycle"
 msgstr "Κύκλος ζωής"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "limit"
 msgstr "όριο"
 
@@ -1289,11 +1289,11 @@ msgid "Load Avg"
 msgstr "Μέσ. φορτίο"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Load state"
-msgstr "Κατάσταση φόρτωσης"
+#~ msgid "Load state"
+#~ msgstr "Κατάσταση φόρτωσης"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Loading..."
 msgstr "Φόρτωση..."
 
@@ -1315,7 +1315,7 @@ msgstr "Η προσπάθεια σύνδεσης απέτυχε"
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/navbar.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Logs"
 msgstr "Αρχεία καταγραφής"
 
@@ -1333,7 +1333,7 @@ msgstr "Απώλεια"
 msgid "Loss 1h"
 msgstr "Απώλεια 1ώρου"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Main PID"
 msgstr "Κύριο PID"
 
@@ -1363,18 +1363,18 @@ msgstr "Μέγιστο 1ώρου"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Memory"
 msgstr "Μνήμη"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory limit"
 msgstr "Όριο μνήμης"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory Peak"
 msgstr "Μέγιστη μνήμη"
 
@@ -1419,8 +1419,8 @@ msgstr "Σημείο προσάρτησης"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Name"
 msgstr "Όνομα"
 
@@ -1468,9 +1468,9 @@ msgstr "Κίνηση δικτύου δημόσιων interfaces"
 msgid "Network unit"
 msgstr "Μονάδα δικτύου"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No"
 msgstr "Όχι"
 
@@ -1478,12 +1478,12 @@ msgstr "Όχι"
 msgid "No detail data for this pool."
 msgstr "Δεν υπάρχουν λεπτομερή δεδομένα για αυτό το pool."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No logs found."
 msgstr "Δεν βρέθηκαν αρχεία καταγραφής."
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results found."
 msgstr "Δεν βρέθηκαν αποτελέσματα."
 
@@ -1494,7 +1494,7 @@ msgstr "Δεν βρέθηκαν αποτελέσματα."
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results."
 msgstr "Κανένα αποτέλεσμα."
 
@@ -1760,7 +1760,7 @@ msgstr "Ακριβής χρήση κατά τον καταγεγραμμένο �
 msgid "Preferred Language"
 msgstr "Προτιμώμενη γλώσσα"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Process started"
 msgstr "Η διεργασία ξεκίνησε"
 
@@ -1824,11 +1824,11 @@ msgstr "Λήφθηκαν"
 #: src/components/logs-display.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Refresh"
 msgstr "Ανανέωση"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Relationships"
 msgstr "Σχέσεις"
 
@@ -1840,11 +1840,11 @@ msgstr "Αίτημα κωδικού μίας χρήσης"
 msgid "Request OTP"
 msgstr "Αίτημα OTP"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Required by"
 msgstr "Απαιτείται από"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Requires"
 msgstr "Απαιτεί"
 
@@ -1869,7 +1869,7 @@ msgstr "Απόκριση"
 msgid "Response time monitoring from agents."
 msgstr "Παρακολούθηση χρόνου απόκρισης από agents."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Restarts"
 msgstr "Επανεκκινήσεις"
 
@@ -1903,7 +1903,7 @@ msgstr "Ανανέωση token"
 msgid "Rows per page"
 msgstr "Γραμμές ανά σελίδα"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Runtime Metrics"
 msgstr "Μετρήσεις χρόνου εκτέλεσης"
 
@@ -2031,11 +2031,20 @@ msgstr "Απεστάλησαν"
 msgid "Serial Number"
 msgstr "Σειριακός αριθμός"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Service Details"
 msgstr "Λεπτομέρειες υπηρεσίας"
 
+#: src/components/services-table/services-table.tsx
+msgid "Service file"
+msgstr ""
+
+#: src/components/services-table/services-table.tsx
+msgid "Service state"
+msgstr ""
+
 #: src/components/routes/system.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Services"
 msgstr "Υπηρεσίες"
@@ -2088,23 +2097,27 @@ msgstr "Ταξινόμηση κατά"
 msgid "Start Time"
 msgstr "Ώρα έναρξης"
 
+#: src/components/services-table/services-table.tsx
+msgid "Startup state"
+msgstr ""
+
 #. Context: alert state (active or resolved)
 #: src/components/alerts-history-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "State"
 msgstr "Κατάσταση"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/lib/alerts.ts
 msgid "Status"
 msgstr "Κατάσταση"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Sub State"
 msgstr "Υποκατάσταση"
 
@@ -2146,8 +2159,8 @@ msgid "System load averages over time"
 msgstr "Μέσοι όροι φορτίου συστήματος με την πάροδο του χρόνου"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Systemd Services"
-msgstr "Υπηρεσίες systemd"
+#~ msgid "Systemd Services"
+#~ msgstr "Υπηρεσίες systemd"
 
 #: src/components/navbar.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -2179,7 +2192,7 @@ msgstr "Στόχος"
 msgid "target[,protocol[,port[,interval[,server]]]]"
 msgstr ""
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Tasks"
 msgstr "Εργασίες"
 
@@ -2300,15 +2313,15 @@ msgstr "Συνολικός χρόνος ανάγνωσης/εγγραφής (μ�
 #. placeholder {0}: data.length
 #. placeholder {0}: rows.length
 #: src/components/routes/system/package-updates-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Total: {0}"
 msgstr "Σύνολο: {0}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggered by"
 msgstr "Ενεργοποιήθηκε από"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggers"
 msgstr "Ενεργοποιεί"
 
@@ -2333,12 +2346,16 @@ msgid "Triggers when an HTTPS certificate nears expiration"
 msgstr "Ενεργοποιείται όταν ένα πιστοποιητικό HTTPS πλησιάζει στη λήξη του"
 
 #: src/lib/alerts.ts
+msgid "Triggers when any monitored service enters the failed state"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when any sensor exceeds a threshold"
 msgstr "Ενεργοποιείται όταν οποιοσδήποτε αισθητήρας υπερβαίνει ένα όριο"
 
 #: src/lib/alerts.ts
-msgid "Triggers when any systemd service enters the failed state"
-msgstr "Ενεργοποιείται όταν οποιαδήποτε υπηρεσία systemd εισέλθει σε κατάσταση αποτυχίας"
+#~ msgid "Triggers when any systemd service enters the failed state"
+#~ msgstr "Ενεργοποιείται όταν οποιαδήποτε υπηρεσία systemd εισέλθει σε κατάσταση αποτυχίας"
 
 #: src/lib/alerts.ts
 msgid "Triggers when battery charge drops below a threshold"
@@ -2392,8 +2409,8 @@ msgid "Unhealthy"
 msgstr "Μη υγιές"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Unit file"
-msgstr "Αρχείο μονάδας"
+#~ msgid "Unit file"
+#~ msgstr "Αρχείο μονάδας"
 
 #. Temperature / network units
 #: src/components/routes/settings/general.tsx
@@ -2413,8 +2430,8 @@ msgstr "Καθολικό διακριτικό"
 msgid "Unknown"
 msgstr "Άγνωστο"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Unlimited"
 msgstr "Απεριόριστο"
 
@@ -2442,11 +2459,11 @@ msgstr "Ενημέρωση"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Updated"
 msgstr "Ενημερώθηκε"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Updated every 10 minutes."
 msgstr "Ενημερώνεται κάθε 10 λεπτά."
 
@@ -2542,7 +2559,7 @@ msgstr "Αναμονή για αρκετές εγγραφές ώστε να εμ
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."
 msgstr "Θέλετε να βοηθήσετε στη βελτίωση των μεταφράσεών μας; Δείτε το <0>Crowdin</0> για λεπτομέρειες."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Wants"
 msgstr "Επιθυμεί"
 
@@ -2599,9 +2616,9 @@ msgstr "Διαμ. YAML"
 msgid "YAML Configuration"
 msgstr "Διαμόρφωση YAML"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Yes"
 msgstr "Ναι"
 

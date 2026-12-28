@@ -19,9 +19,9 @@ import {
 	LazyNetworkMonitorsTable,
 	LazyPackageUpdatesTable,
 	LazySmartTable,
-	LazySystemdTable,
+	LazyServicesTable,
 	LazyZfsTable,
-	SystemdTable,
+	ServicesTable,
 } from "./system/lazy-tables"
 import { LoadAverageChart } from "./system/charts/load-average-chart"
 import { ContainerIcon, CpuIcon, HardDriveIcon, NetworkIcon, PackageIcon, TerminalSquareIcon } from "lucide-react"
@@ -71,7 +71,7 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 	const hasContainers = containerData.length > 0
 	const maybeHasSmartData = compareSemVer(chartData.agentVersion, SEMVER_0_15_0) >= 0
 	const hasContainersTable = hasContainers && compareSemVer(chartData.agentVersion, SEMVER_0_14_0) >= 0
-	const hasSystemd = system.info.sv
+	const hasServices = system.info.sv
 	const hasGpu = hasGpuData || hasGpuPowerData
 	const hasZfs = Object.keys(systemStats.at(-1)?.stats?.z ?? {}).length > 0
 	const hasNetworkMonitors = supportsNetworkMonitors(system)
@@ -82,7 +82,7 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 	const tabs = ["core", "network", "disk"]
 	if (hasGpu) tabs.push("gpu")
 	if (hasContainers) tabs.push("containers")
-	if (hasSystemd) tabs.push("services")
+	if (hasServices) tabs.push("services")
 	if (packageUpdates) tabs.push("updates")
 	tabsRef.current = tabs
 
@@ -166,7 +166,7 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 
 				{hasContainersTable && <LazyContainersTable systemId={system.id} />}
 
-				{hasSystemd && <LazySystemdTable systemId={system.id} />}
+				{hasServices && <LazyServicesTable systemId={system.id} />}
 
 				{packageUpdates && <LazyPackageUpdatesTable systemId={system.id} counts={packageUpdates} />}
 
@@ -203,7 +203,7 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 							<Trans>Containers</Trans>
 						</TabsTrigger>
 					)}
-					{hasSystemd && (
+					{hasServices && (
 						<TabsTrigger value="services" className="w-full flex items-center gap-2">
 							<TerminalSquareIcon className="size-3.5" />
 							<Trans>Services</Trans>
@@ -303,9 +303,9 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 					</TabsContent>
 				)}
 
-				{hasSystemd && (
+				{hasServices && (
 					<TabsContent value="services" forceMount className={activeTab === "services" ? "contents" : "hidden"}>
-						{mountedTabs.has("services") && <SystemdTable systemId={system.id} />}
+						{mountedTabs.has("services") && <ServicesTable systemId={system.id} />}
 					</TabsContent>
 				)}
 

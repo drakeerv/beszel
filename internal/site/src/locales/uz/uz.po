@@ -156,7 +156,7 @@ msgstr "Faol"
 msgid "Active Alerts"
 msgstr "Faol ogohlantirishlar"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Active state"
 msgstr "Faol holat"
 
@@ -198,7 +198,7 @@ msgstr "Asosiy tartib kengligini sozlang"
 msgid "Admin"
 msgstr "Admin"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "After"
 msgstr "Keyin"
 
@@ -338,15 +338,15 @@ msgstr "Bat"
 msgid "Battery"
 msgstr "Batareya"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became active"
 msgstr "Faollashdi"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Became inactive"
 msgstr "Faolsizlashdi"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Before"
 msgstr "Oldin"
 
@@ -375,8 +375,8 @@ msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "Bitlar (Kbps, Mbps, Gbps)"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Boot state"
-msgstr "Yuklash holati"
+#~ msgid "Boot state"
+#~ msgstr "Yuklash holati"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -396,15 +396,15 @@ msgstr "Baytlar (KB/s, MB/s, GB/s)"
 msgid "Cache / Buffers"
 msgstr "Kesh / Buferlar"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can reload"
 msgstr "Qayta yuklay oladi"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can start"
 msgstr "Ishga tushira oladi"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Can stop"
 msgstr "To'xtata oladi"
 
@@ -415,7 +415,7 @@ msgstr "To'xtata oladi"
 msgid "Cancel"
 msgstr "Bekor qilish"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Capabilities"
 msgstr "Imkoniyatlar"
 
@@ -568,7 +568,7 @@ msgstr "Ushbu agentdan javob monitoringini sozlang."
 msgid "Confirm password"
 msgstr "Parolni tasdiqlang"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Conflicts"
 msgstr "Ziddiyatlar"
 
@@ -668,7 +668,7 @@ msgid "Core"
 msgstr "Asosiy"
 
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
 msgstr "CPU"
@@ -681,7 +681,7 @@ msgstr "CPU yadrolar"
 msgid "CPU I/O Wait"
 msgstr "CPU I/O kutish vaqti"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "CPU Peak"
 msgstr "CPU yuqori ko'rsatkichi"
 
@@ -689,7 +689,7 @@ msgstr "CPU yuqori ko'rsatkichi"
 msgid "CPU Steal Time"
 msgstr "CPU steal vaqti"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "CPU time"
 msgstr "CPU vaqti"
 
@@ -788,7 +788,7 @@ msgstr "O'chirish"
 msgid "Delete fingerprint"
 msgstr "Barmoq izini o'chirish"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Description"
 msgstr "Tavsif"
 
@@ -850,7 +850,7 @@ msgid "Docker Network I/O"
 msgstr "Docker tarmoq I/O"
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Documentation"
 msgstr "Hujjatlar"
 
@@ -950,7 +950,7 @@ msgstr "Vaqtinchalik"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Error"
 msgstr "Xato"
 
@@ -965,7 +965,7 @@ msgstr "Misol:"
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "So'nggi {2, plural, other {# daqiqa}} da {0}{1} dan oshadi"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exec main PID"
 msgstr "Asosiy PID"
 
@@ -973,7 +973,7 @@ msgstr "Asosiy PID"
 msgid "Existing systems not defined in <0>config.yml</0> will be deleted. Please make regular backups."
 msgstr "<0>config.yml</0> da aniqlanmagan mavjud tizimlar o'chiriladi. Iltimos, muntazam zaxira nusxalarni saqlang."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Exited active"
 msgstr "Faollikdan chiqdi"
 
@@ -1022,8 +1022,8 @@ msgstr "Autentifikatsiya muvaffaqiyatsiz tugadi"
 msgid "Failed to delete monitors."
 msgstr "Monitorlarni o‘chirish amalga oshmadi."
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed to load logs."
 msgstr "Jurnallarni yuklab bo'lmadi."
 
@@ -1054,7 +1054,7 @@ msgid "Failed to update monitors."
 msgstr "Monitorlarni yangilash amalga oshmadi."
 
 #. placeholder {0}: statusTotals[ServiceStatus.Failed]
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Failed: {0}"
 msgstr "Muvaffaqiyatsiz: {0}"
 
@@ -1070,7 +1070,7 @@ msgstr "Ventilyatorlar"
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Filter..."
 msgstr "Filtrlash..."
@@ -1110,7 +1110,7 @@ msgid "Full"
 msgstr "To'liq"
 
 #: src/components/containers-table/containers-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Fullscreen"
 msgstr "To'liq ekran"
 
@@ -1258,12 +1258,12 @@ msgstr "Tartib"
 msgid "Layout width"
 msgstr "Tartib kengligi"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Lifecycle"
 msgstr "Hayot sikli"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "limit"
 msgstr "chegara"
 
@@ -1289,11 +1289,11 @@ msgid "Load Avg"
 msgstr "O'rt. yuklanish"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Load state"
-msgstr "Yuklash holati"
+#~ msgid "Load state"
+#~ msgstr "Yuklash holati"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Loading..."
 msgstr "Yuklanmoqda..."
 
@@ -1315,7 +1315,7 @@ msgstr "Kirish urinishi muvaffaqiyatsiz tugadi"
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/navbar.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Logs"
 msgstr "Jurnallar"
 
@@ -1333,7 +1333,7 @@ msgstr "Yo‘qotish"
 msgid "Loss 1h"
 msgstr "1 soatlik yo‘qotish"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Main PID"
 msgstr "Asosiy PID"
 
@@ -1363,18 +1363,18 @@ msgstr "1 soat maksimal"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Memory"
 msgstr "Xotira"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory limit"
 msgstr "Xotira chegarasi"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Memory Peak"
 msgstr "Xotira yuqori ko'rsatkichi"
 
@@ -1419,8 +1419,8 @@ msgstr "Ulash nuqtasi"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table-columns.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Name"
 msgstr "Nom"
 
@@ -1468,9 +1468,9 @@ msgstr "Ommaviy interfeyslarning tarmoq trafigi"
 msgid "Network unit"
 msgstr "Tarmoq birligi"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No"
 msgstr "Yo'q"
 
@@ -1478,12 +1478,12 @@ msgstr "Yo'q"
 msgid "No detail data for this pool."
 msgstr "Bu pool uchun batafsil ma’lumot mavjud emas."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No logs found."
 msgstr "Jurnallar topilmadi."
 
 #: src/components/command-palette.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results found."
 msgstr "Natijalar topilmadi."
 
@@ -1494,7 +1494,7 @@ msgstr "Natijalar topilmadi."
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "No results."
 msgstr "Natijalar yo'q."
 
@@ -1760,7 +1760,7 @@ msgstr "Qayd etilgan vaqtdagi aniq yuklanish"
 msgid "Preferred Language"
 msgstr "Afzal til"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Process started"
 msgstr "Jarayon boshlandi"
 
@@ -1824,11 +1824,11 @@ msgstr "Qabul qilindi"
 #: src/components/logs-display.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Refresh"
 msgstr "Yangilash"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Relationships"
 msgstr "Munosabatlar"
 
@@ -1840,11 +1840,11 @@ msgstr "Bir martalik parol so'rash"
 msgid "Request OTP"
 msgstr "OTP so'rash"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Required by"
 msgstr "Talab qilinadi"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Requires"
 msgstr "Talab qiladi"
 
@@ -1869,7 +1869,7 @@ msgstr "Javob"
 msgid "Response time monitoring from agents."
 msgstr "Agentlardan javob vaqtini monitoring qilish."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Restarts"
 msgstr "Qayta ishga tushirishlar"
 
@@ -1903,7 +1903,7 @@ msgstr "Tokenni yangilash"
 msgid "Rows per page"
 msgstr "Sahifadagi qatorlar"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Runtime Metrics"
 msgstr "Ishlash vaqti metrikasi"
 
@@ -2031,11 +2031,20 @@ msgstr "Yuborildi"
 msgid "Serial Number"
 msgstr "Seriya raqami"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Service Details"
 msgstr "Xizmat tafsilotlari"
 
+#: src/components/services-table/services-table.tsx
+msgid "Service file"
+msgstr ""
+
+#: src/components/services-table/services-table.tsx
+msgid "Service state"
+msgstr ""
+
 #: src/components/routes/system.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Services"
 msgstr "Xizmatlar"
@@ -2088,23 +2097,27 @@ msgstr "Saralash"
 msgid "Start Time"
 msgstr "Boshlanish vaqti"
 
+#: src/components/services-table/services-table.tsx
+msgid "Startup state"
+msgstr ""
+
 #. Context: alert state (active or resolved)
 #: src/components/alerts-history-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "State"
 msgstr "Holat"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/lib/alerts.ts
 msgid "Status"
 msgstr "Holat"
 
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Sub State"
 msgstr "Kichik holat"
 
@@ -2146,8 +2159,8 @@ msgid "System load averages over time"
 msgstr "Tizim yuklanishi o'rtachalari vaqt bo'yicha"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Systemd Services"
-msgstr "Systemd xizmatlari"
+#~ msgid "Systemd Services"
+#~ msgstr "Systemd xizmatlari"
 
 #: src/components/navbar.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -2179,7 +2192,7 @@ msgstr "Maqsad"
 msgid "target[,protocol[,port[,interval[,server]]]]"
 msgstr ""
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Tasks"
 msgstr "Vazifalar"
 
@@ -2300,15 +2313,15 @@ msgstr "O'qish/yozishga sarflangan jami vaqt (100% dan oshishi mumkin)"
 #. placeholder {0}: data.length
 #. placeholder {0}: rows.length
 #: src/components/routes/system/package-updates-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Total: {0}"
 msgstr "Jami: {0}"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggered by"
 msgstr "Ishga tushirdi"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Triggers"
 msgstr "Ishga tushiruvchilar"
 
@@ -2333,12 +2346,16 @@ msgid "Triggers when an HTTPS certificate nears expiration"
 msgstr "HTTPS sertifikatining muddati tugashiga yaqinlashganda ishga tushadi"
 
 #: src/lib/alerts.ts
+msgid "Triggers when any monitored service enters the failed state"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when any sensor exceeds a threshold"
 msgstr "Biron-bir sensor chegaradan oshganda ishga tushadi"
 
 #: src/lib/alerts.ts
-msgid "Triggers when any systemd service enters the failed state"
-msgstr "Har qanday systemd xizmati ishlamay qolgan holatga o‘tganda ishga tushadi"
+#~ msgid "Triggers when any systemd service enters the failed state"
+#~ msgstr "Har qanday systemd xizmati ishlamay qolgan holatga o‘tganda ishga tushadi"
 
 #: src/lib/alerts.ts
 msgid "Triggers when battery charge drops below a threshold"
@@ -2392,8 +2409,8 @@ msgid "Unhealthy"
 msgstr "Nosog'lom"
 
 #: src/components/systemd-table/systemd-table.tsx
-msgid "Unit file"
-msgstr "Birlik fayl"
+#~ msgid "Unit file"
+#~ msgstr "Birlik fayl"
 
 #. Temperature / network units
 #: src/components/routes/settings/general.tsx
@@ -2413,8 +2430,8 @@ msgstr "Universal tokeni"
 msgid "Unknown"
 msgstr "Noma'lum"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Unlimited"
 msgstr "Cheksiz"
 
@@ -2442,11 +2459,11 @@ msgstr "Yangilash"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
-#: src/components/systemd-table/systemd-table-columns.tsx
+#: src/components/services-table/services-table-columns.tsx
 msgid "Updated"
 msgstr "Yangilandi"
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Updated every 10 minutes."
 msgstr "Har 10 daqiqada yangilanadi."
 
@@ -2542,7 +2559,7 @@ msgstr "Ko'rsatish uchun yetarli yozuvlar kutilmoqda"
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."
 msgstr "Tarjimalarimizni yaxshilashga yordam bermoqchimisiz? Batafsil ma'lumot uchun <0>Crowdin</0> ni tekshiring."
 
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Wants"
 msgstr "Kerak qiladi"
 
@@ -2599,9 +2616,9 @@ msgstr "YAML konfiguratsiya"
 msgid "YAML Configuration"
 msgstr "YAML konfiguratsiyasi"
 
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
-#: src/components/systemd-table/systemd-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
+#: src/components/services-table/services-table.tsx
 msgid "Yes"
 msgstr "Ha"
 

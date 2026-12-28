@@ -36,13 +36,13 @@ export function LazyZfsTable({ systemId }: { systemId: string }) {
 	)
 }
 
-export const SystemdTable = lazy(() => import("../../systemd-table/systemd-table"))
+export const ServicesTable = lazy(() => import("../../services-table/services-table"))
 
-export function LazySystemdTable({ systemId }: { systemId: string }) {
+export function LazyServicesTable({ systemId }: { systemId: string }) {
 	const { isIntersecting, ref } = useIntersectionObserver()
 	return (
 		<div ref={ref} className={cn(isIntersecting && "contents")}>
-			{isIntersecting && <SystemdTable systemId={systemId} />}
+			{isIntersecting && <ServicesTable systemId={systemId} />}
 		</div>
 	)
 }
