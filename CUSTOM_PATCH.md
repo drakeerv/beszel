@@ -20,10 +20,15 @@ This branch (`custom/v0.21.2`) is based on upstream Beszel **v0.21.2**
   `service -e` are checked with `service <name> onestatus`; rc.d scripts without
   a `status` directive are skipped, active/not-running scripts are mapped to
   active/inactive, and unexpected errors count as failed.
+- **QNAP QTS daemon service monitoring**: on QNAP, parses
+  `/etc/daemon_mgr.conf` and matches each daemon against running `/proc`
+  processes (comm/argv0/path candidates, including wrapper entries like
+  `php-fpm-proxy` and `nmd`); disabled (`action = stop`) entries are inactive,
+  enabled entries with no process are failed.
 
-OpenRC, procd, and FreeBSD rc.d services have no per-service cgroup CPU/memory
-metrics, so CPU/memory show N/A and service logs remain unavailable. The stock
-hub still labels the services table "Systemd Services".
+OpenRC, procd, FreeBSD rc.d, and QNAP daemon_mgr services have no per-service
+cgroup CPU/memory metrics, so CPU/memory show N/A and service logs remain
+unavailable. The stock hub still labels the services table "Systemd Services".
 
 ## Build / test
 

@@ -78,7 +78,9 @@ type systemdManager struct {
 	patterns        []string
 	openrc          bool // collect OpenRC services instead of systemd units
 	procd           bool // collect OpenWrt procd services instead of systemd units
+	qnap            bool // collect QNAP daemon_mgr services instead of systemd units
 	servicePIDs     map[string]int
+	serviceEnabled  map[string]bool
 }
 
 // isSystemdAvailable checks if systemd is used on the system to avoid unnecessary connection attempts (#1548)
@@ -148,7 +150,10 @@ func newFallbackServiceManager() *systemdManager {
 	if manager := newOpenRCServiceManager(); manager != nil {
 		return manager
 	}
-	return newProcdServiceManager()
+	if manager := newProcdServiceManager(); manager != nil {
+		return manager
+	}
+	return newQnapServiceManager()
 }
 
 func (sm *systemdManager) startWorker(conn *dbus.Conn) {
@@ -192,6 +197,9 @@ func (sm *systemdManager) getServiceStats(conn *dbus.Conn, refresh bool) []*syst
 	}
 	if sm.procd {
 		return sm.getProcdServiceStats(refresh)
+	}
+	if sm.qnap {
+		return sm.getQnapServiceStats(refresh)
 	}
 
 	// start := time.Now()
@@ -363,6 +371,9 @@ func (sm *systemdManager) getServiceDetails(serviceName string) (systemd.Service
 	if sm.procd {
 		return sm.getProcdDetails(serviceName)
 	}
+	if sm.qnap {
+		return sm.getQnapDetails(serviceName)
+	}
 	conn, err := dbus.NewSystemConnectionContext(context.Background())
 	if err != nil {
 		return nil, err
@@ -433,6 +444,9 @@ func (sm *systemdManager) getServiceLogs(serviceName string) (string, error) {
 	}
 	if sm.procd {
 		return "", errors.New("service logs are unavailable for procd")
+	}
+	if sm.qnap {
+		return "", errors.New("service logs are unavailable for QNAP daemon_mgr")
 	}
 	if !sm.logsEnabled {
 		return "", errors.New("systemd logs disabled")
