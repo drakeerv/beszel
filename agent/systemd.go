@@ -76,6 +76,7 @@ type systemdManager struct {
 	hasFreshStats   bool
 	logsEnabled     bool // journal logs can be read and are not disabled via SKIP_SYSTEMD_LOGS
 	patterns        []string
+	openrc          bool // collect OpenRC services instead of systemd units
 }
 
 // isSystemdAvailable checks if systemd is used on the system to avoid unnecessary connection attempts (#1548)
@@ -104,12 +105,18 @@ func newSystemdManager() (*systemdManager, error) {
 
 	// Check if systemd is available on the system before attempting connection
 	if !isSystemdAvailable() {
+		if manager := newOpenRCServiceManager(); manager != nil {
+			return manager, nil
+		}
 		slog.Debug("Systemd not available")
 		return nil, nil
 	}
 
 	conn, err := dbus.NewSystemConnectionContext(context.Background())
 	if err != nil {
+		if manager := newOpenRCServiceManager(); manager != nil {
+			return manager, nil
+		}
 		slog.Debug("Error connecting to systemd", "err", err, "ref", "https://beszel.dev/guide/systemd")
 		return nil, err
 	}
@@ -117,6 +124,9 @@ func newSystemdManager() (*systemdManager, error) {
 	// dbus may be present without systemd (e.g. runit, OpenRC), so verify systemd is on the bus (#2555)
 	if _, err := conn.GetManagerProperty("Version"); err != nil {
 		conn.Close()
+		if manager := newOpenRCServiceManager(); manager != nil {
+			return manager, nil
+		}
 		slog.Debug("Systemd not available on dbus", "err", err)
 		return nil, nil
 	}
@@ -168,6 +178,10 @@ func (sm *systemdManager) getFailedServiceCount() uint16 {
 
 // getServiceStats collects statistics for all running systemd services.
 func (sm *systemdManager) getServiceStats(conn *dbus.Conn, refresh bool) []*systemd.Service {
+	if sm.openrc {
+		return sm.getOpenRCServiceStats(refresh)
+	}
+
 	// start := time.Now()
 	// defer func() {
 	// 	slog.Info("systemdManager.getServiceStats", "duration", time.Since(start))
@@ -331,6 +345,9 @@ func serviceUnitName(name string) string {
 
 // getServiceDetails collects extended information for a specific systemd service.
 func (sm *systemdManager) getServiceDetails(serviceName string) (systemd.ServiceDetails, error) {
+	if sm.openrc {
+		return sm.getOpenRCDetails(serviceName)
+	}
 	conn, err := dbus.NewSystemConnectionContext(context.Background())
 	if err != nil {
 		return nil, err
@@ -396,6 +413,9 @@ func (sm *systemdManager) monitoredUnitName(serviceName string) (string, bool) {
 // journalctl receives the unit name as an argument (rather than through a
 // shell), so a service name can never alter the command being run.
 func (sm *systemdManager) getServiceLogs(serviceName string) (string, error) {
+	if sm.openrc {
+		return "", errors.New("service logs are unavailable for OpenRC")
+	}
 	if !sm.logsEnabled {
 		return "", errors.New("systemd logs disabled")
 	}

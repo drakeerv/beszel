@@ -1,0 +1,5 @@
+[HybridBackup]
+upgradeStatus = 0
+
+[QTailscale]
+upgradeStatus = 1

@@ -348,7 +348,114 @@ mkdir -p "$(dirname "` + repomd + `")" && touch "` + repomd + `"`,
 	})
 }
 
+func TestParsePkgVersion(t *testing.T) {
+	// orphaned packages and ones newer than the repository are not updates
+	assert.Equal(t, []system.PackageUpdate{
+		{Name: "brotli", Current: "1.2.1,1", Available: "1.2.1_1,1"},
+		{Name: "curl", Current: "8.23.0", Available: "8.24.0"},
+		{Name: "gettext-runtime", Current: "1.0", Available: "1.0_2"},
+	}, parsePkgVersion(readPackageUpdatesTestData(t, "pkg_freebsd15_version.txt")))
+	assert.Empty(t, parsePkgVersion(""))
+}
+
+func TestCheckPkg(t *testing.T) {
+	t.Run("updates", func(t *testing.T) {
+		fakeCommands(t, map[string]string{"pkg": `cat "` + testDataPath(t, "pkg_freebsd15_version.txt") + `"`})
+		result, err := checkPkg(context.Background())
+		require.NoError(t, err)
+		assert.Equal(t, []uint16{3}, result.counts)
+		assert.Len(t, result.packages, 3)
+		assert.False(t, result.securityKnown)
+	})
+	t.Run("up to date", func(t *testing.T) {
+		fakeCommands(t, map[string]string{"pkg": "exit 0"})
+		result, err := checkPkg(context.Background())
+		require.NoError(t, err)
+		assert.Equal(t, []uint16{0}, result.counts)
+	})
+	t.Run("missing catalogue is not up to date", func(t *testing.T) {
+		// pkg exits 0 here
+		fakeCommands(t, map[string]string{
+			"pkg": `echo "pkg: Repository FreeBSD-ports cannot be opened. 'pkg update' required" >&2`,
+		})
+		result, err := checkPkg(context.Background())
+		require.ErrorContains(t, err, "cannot be opened")
+		assert.Nil(t, result.counts)
+	})
+	t.Run("command fails", func(t *testing.T) {
+		fakeCommands(t, map[string]string{"pkg": "exit 1"})
+		_, err := checkPkg(context.Background())
+		require.Error(t, err)
+	})
+}
+
+func TestParseQpkgUpgradable(t *testing.T) {
+	packages, err := parseQpkgUpgradable(readPackageUpdatesTestData(t, "qpkg_qts.txt"))
+	require.NoError(t, err)
+	assert.Equal(t, []string{"HybridBackup"}, packages)
+
+	// no updates: valid zero result
+	packages, err = parseQpkgUpgradable("[QTailscale]\nupgradeStatus = 1\n")
+	require.NoError(t, err)
+	assert.Empty(t, packages)
+
+	// unavailable RSS/error statuses fail instead of reporting up to date
+	_, err = parseQpkgUpgradable("[QTailscale]\nupgradeStatus = 3\n")
+	require.ErrorContains(t, err, "status 3")
+	_, err = parseQpkgUpgradable("")
+	require.ErrorContains(t, err, "no package statuses")
+}
+
+func TestCheckQpkg(t *testing.T) {
+	t.Run("updates", func(t *testing.T) {
+		fakeCommands(t, map[string]string{"qpkg_cli": `cat "` + testDataPath(t, "qpkg_qts.txt") + `"`})
+		result, err := checkQpkg(context.Background())
+		require.NoError(t, err)
+		assert.Equal(t, []uint16{1}, result.counts)
+		require.Len(t, result.packages, 1)
+		assert.Equal(t, "HybridBackup", result.packages[0].Name)
+		assert.False(t, result.securityKnown)
+	})
+	t.Run("up to date", func(t *testing.T) {
+		fakeCommands(t, map[string]string{"qpkg_cli": `printf '[QTailscale]\nupgradeStatus = 1\n'`})
+		result, err := checkQpkg(context.Background())
+		require.NoError(t, err)
+		assert.Equal(t, []uint16{0}, result.counts)
+		assert.Empty(t, result.packages)
+	})
+	t.Run("stderr is an error", func(t *testing.T) {
+		fakeCommands(t, map[string]string{"qpkg_cli": `echo "rss unavailable" >&2`})
+		_, err := checkQpkg(context.Background())
+		require.ErrorContains(t, err, "rss unavailable")
+	})
+	t.Run("command fails", func(t *testing.T) {
+		fakeCommands(t, map[string]string{"qpkg_cli": "exit 1"})
+		_, err := checkQpkg(context.Background())
+		require.Error(t, err)
+	})
+}
+
+func TestParseQpkgMetadata(t *testing.T) {
+	dir := t.TempDir()
+	conf := filepath.Join(dir, "qpkg.conf")
+	require.NoError(t, os.WriteFile(conf, []byte("[HybridBackup]\nName = HybridBackup\nVersion = 26.4.7.639\n\n[QTailscale]\nVersion = 1.104.2.0\n"), 0o600))
+	assert.Equal(t, map[string]string{"HybridBackup": "26.4.7.639", "QTailscale": "1.104.2.0"}, parseQpkgConfig(conf))
+	assert.Empty(t, parseQpkgConfig(filepath.Join(dir, "missing.conf")))
+
+	rss := filepath.Join(dir, "qpkgcenter_eng.xml")
+	require.NoError(t, os.WriteFile(rss, []byte(`<?xml version="1.0"?><plugins><item><name><![CDATA[HBS 3]]></name><internalName>HybridBackup</internalName><version>26.4.7.639</version></item></plugins>`), 0o600))
+	assert.Equal(t, map[string]string{"HybridBackup": "26.4.7.639"}, parseQpkgRSS(filepath.Join(dir, "missing.xml"), rss))
+}
+
 func TestDetectPackageManager(t *testing.T) {
+	pkgManager := ""
+	qpkgManager := ""
+	if runtime.GOOS == "freebsd" {
+		pkgManager = "pkg"
+	}
+	if runtime.GOOS == "linux" {
+		qpkgManager = "qpkg"
+	}
 	tests := []struct {
 		name     string
 		commands map[string]string
@@ -359,6 +466,9 @@ func TestDetectPackageManager(t *testing.T) {
 		{"zypper-aptitude with dpkg", map[string]string{"apt-get": "", "dpkg-query": "exit 1", "zypper": ""}, "zypper"},
 		{"dnf", map[string]string{"dnf": "", "rpm": ""}, "dnf"},
 		{"xbps", map[string]string{"xbps-install": ""}, "xbps"},
+		{"pkg", map[string]string{"pkg": "exit 0"}, pkgManager},
+		{"pkg not bootstrapped", map[string]string{"pkg": "exit 1"}, ""},
+		{"qpkg", map[string]string{"qpkg_cli": ""}, qpkgManager},
 		{"none", nil, ""},
 	}
 	for _, tt := range tests {

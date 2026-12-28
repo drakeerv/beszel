@@ -2,7 +2,10 @@ package agent
 
 import (
 	"bufio"
+	"bytes"
+	"cmp"
 	"context"
+	"encoding/xml"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -11,6 +14,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -58,7 +62,7 @@ type packageUpdatesManager struct {
 // package database is not the host's. dataDir holds the package managers' per-user
 // caches and state, which they cannot write to their usual locations as the agent user.
 func newPackageUpdatesManager(dataDir string) *packageUpdatesManager {
-	if runtime.GOOS != "linux" || runningInContainer() {
+	if (runtime.GOOS != "linux" && runtime.GOOS != "freebsd") || runningInContainer() {
 		return nil
 	}
 	interval, enabled := packageUpdatesInterval()
@@ -146,6 +150,13 @@ func runningInContainer() bool {
 
 func detectPackageManager(dataDir string) (string, packageUpdatesCheck) {
 	switch {
+	// /usr/sbin/pkg in the base system is only a bootstrap stub until pkg is
+	// installed. -N exits non-zero in that case instead of bootstrapping it.
+	case runtime.GOOS == "freebsd" && commandExists("pkg") && exec.Command("pkg", "-N").Run() == nil:
+		return "pkg", checkPkg
+	// QNAP QTS App Center packages (QPKG).
+	case runtime.GOOS == "linux" && qpkgCLIPath() != "":
+		return "qpkg", checkQpkg
 	// openSUSE's zypper-aptitude provides an apt-get wrapper around zypper, so
 	// apt also requires the apt package in dpkg's database. dpkg alone is not
 	// enough because openSUSE packages it too.
@@ -168,6 +179,18 @@ func detectPackageManager(dataDir string) (string, packageUpdatesCheck) {
 func commandExists(name string) bool {
 	_, err := exec.LookPath(name)
 	return err == nil
+}
+
+// qpkgCLIPath returns the QNAP App Center CLI path, falling back to the fixed
+// QTS location in case the agent was started without /sbin in PATH.
+func qpkgCLIPath() string {
+	if path, err := exec.LookPath("qpkg_cli"); err == nil {
+		return path
+	}
+	if _, err := os.Stat("/sbin/qpkg_cli"); err == nil {
+		return "/sbin/qpkg_cli"
+	}
+	return ""
 }
 
 // runPackageCommand runs a read-only package manager command and returns stdout.
@@ -367,6 +390,25 @@ func checkApk(ctx context.Context) (packageUpdatesResult, error) {
 		return packageUpdatesResult{}, err
 	}
 	packages := parseApkUpgradable(out)
+	return packageUpdatesResult{counts: []uint16{uint16(len(packages))}, packages: packages}, nil
+}
+
+// checkPkg compares installed packages with the local FreeBSD repository catalogues.
+// -U keeps pkg from refreshing them; `pkg update` is left to the user.
+// pkg exits 0 and reports no upgrades when a catalogue is missing or unreadable, and
+// only warns on stderr, so any stderr output fails the check instead of reading as
+// "no updates".
+func checkPkg(ctx context.Context) (packageUpdatesResult, error) {
+	cmd := exec.CommandContext(ctx, "pkg", "version", "-R", "-U", "-v", "-l", "<")
+	cmd.Env = append(os.Environ(), "LC_ALL=C")
+	cmd.WaitDelay = 10 * time.Second
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	out, err := cmd.Output()
+	if msg := strings.TrimSpace(stderr.String()); err != nil || msg != "" {
+		return packageUpdatesResult{}, fmt.Errorf("pkg version: %w: %s", cmp.Or(err, errors.New("incomplete result")), msg)
+	}
+	packages := parsePkgVersion(string(out))
 	return packageUpdatesResult{counts: []uint16{uint16(len(packages))}, packages: packages}, nil
 }
 
@@ -641,4 +683,159 @@ func parseXbpsNameVersion(s string) (name, ver string) {
 		return s, ""
 	}
 	return s[:i], s[i+1:]
+}
+
+// parsePkgVersion parses `pkg version -v` upgrade lines, which look like
+// "curl-8.23.0    <   needs updating (remote has 8.24.0)".
+// Names may contain hyphens, versions never do.
+func parsePkgVersion(out string) (packages []system.PackageUpdate) {
+	scanner := bufio.NewScanner(strings.NewReader(out))
+	for scanner.Scan() {
+		installed, rest, ok := strings.Cut(scanner.Text(), " ")
+		_, available, hasRemote := strings.Cut(rest, "(remote has ")
+		i := strings.LastIndexByte(installed, '-')
+		if !ok || !hasRemote || i <= 0 || !strings.HasPrefix(strings.TrimSpace(rest), "<") {
+			continue
+		}
+		packages = append(packages, system.PackageUpdate{
+			Name:      installed[:i],
+			Current:   installed[i+1:],
+			Available: strings.TrimSuffix(strings.TrimSpace(available), ")"),
+		})
+	}
+	return packages
+}
+
+// checkQpkg asks the QTS App Center daemon which installed QPKG packages have
+// upgrades available and enriches them with installed/RSS versions for display.
+func checkQpkg(ctx context.Context) (packageUpdatesResult, error) {
+	cmd := exec.CommandContext(ctx, qpkgCLIPath(), "-G", "all")
+	cmd.Env = append(os.Environ(), "LC_ALL=C")
+	cmd.WaitDelay = 10 * time.Second
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	out, err := cmd.Output()
+	if msg := strings.TrimSpace(stderr.String()); err != nil || msg != "" {
+		return packageUpdatesResult{}, fmt.Errorf("qpkg_cli: %w: %s", cmp.Or(err, errors.New("incomplete result")), msg)
+	}
+	upgradable, err := parseQpkgUpgradable(string(out))
+	if err != nil {
+		return packageUpdatesResult{}, err
+	}
+	installed := parseQpkgConfig("/etc/config/qpkg.conf")
+	available := parseQpkgRSS(
+		"/tmp/rssdoc/qpkgcenter_eng.xml",
+		"/home/httpd/RSS/rssdoc/qpkgcenter_eng.xml",
+		"/etc/config/rssdoc/qpkgcenter_eng.xml",
+	)
+	packages := make([]system.PackageUpdate, 0, len(upgradable))
+	for _, name := range upgradable {
+		packages = append(packages, system.PackageUpdate{
+			Name:      name,
+			Current:   installed[name],
+			Available: available[name],
+		})
+	}
+	return packageUpdatesResult{counts: []uint16{uint16(len(packages))}, packages: packages}, nil
+}
+
+// parseQpkgUpgradable parses `qpkg_cli -G all` blocks:
+//
+//	[HybridBackup]
+//	upgradeStatus = 1
+//
+// Status 0 means upgradable, 1 means no update, and other values mean the check
+// could not be completed reliably.
+func parseQpkgUpgradable(out string) ([]string, error) {
+	var upgradable []string
+	name := ""
+	statuses := 0
+	scanner := bufio.NewScanner(strings.NewReader(out))
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if line == "" {
+			continue
+		}
+		if strings.HasPrefix(line, "[") && strings.HasSuffix(line, "]") {
+			name = strings.TrimSpace(line[1 : len(line)-1])
+			continue
+		}
+		key, value, ok := strings.Cut(line, "=")
+		if !ok || strings.TrimSpace(key) != "upgradeStatus" {
+			continue
+		}
+		status, err := strconv.Atoi(strings.TrimSpace(value))
+		if err != nil || name == "" {
+			return nil, fmt.Errorf("qpkg_cli: invalid status line %q", line)
+		}
+		statuses++
+		switch status {
+		case 0:
+			upgradable = append(upgradable, name)
+		case 1:
+		default:
+			return nil, fmt.Errorf("qpkg_cli: %s upgrade check returned status %d", name, status)
+		}
+		name = ""
+	}
+	if statuses == 0 {
+		return nil, errors.New("qpkg_cli: no package statuses returned")
+	}
+	return upgradable, nil
+}
+
+// parseQpkgConfig reads installed QPKG versions from `/etc/config/qpkg.conf`.
+func parseQpkgConfig(path string) map[string]string {
+	versions := make(map[string]string)
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return versions
+	}
+	section := ""
+	scanner := bufio.NewScanner(bytes.NewReader(data))
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if strings.HasPrefix(line, "[") && strings.HasSuffix(line, "]") {
+			section = strings.TrimSpace(line[1 : len(line)-1])
+			continue
+		}
+		key, value, ok := strings.Cut(line, "=")
+		if ok && section != "" && strings.TrimSpace(key) == "Version" {
+			versions[section] = strings.TrimSpace(value)
+		}
+	}
+	return versions
+}
+
+// parseQpkgRSS maps package names to versions from QTS's cached App Center
+// feed. Missing or unreadable files are ignored.
+func parseQpkgRSS(paths ...string) map[string]string {
+	type item struct {
+		InternalName string `xml:"internalName"`
+		Version      string `xml:"version"`
+	}
+	versions := make(map[string]string)
+	for _, path := range paths {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			continue
+		}
+		var doc struct {
+			Items []item `xml:"item"`
+		}
+		if xml.Unmarshal(data, &doc) != nil {
+			continue
+		}
+		for _, item := range doc.Items {
+			name := strings.TrimSpace(item.InternalName)
+			version := strings.TrimSpace(item.Version)
+			if name != "" && version != "" {
+				versions[name] = version
+			}
+		}
+		if len(versions) > 0 {
+			break
+		}
+	}
+	return versions
 }
