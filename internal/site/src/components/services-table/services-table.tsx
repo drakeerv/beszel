@@ -15,6 +15,7 @@ import {
 } from "@tanstack/react-table"
 import { LoaderCircleIcon, MaximizeIcon, RefreshCwIcon } from "lucide-react"
 import { listenKeys } from "nanostores"
+import { useStore } from "@nanostores/react"
 import { memo, type ReactNode, useEffect, useMemo, useRef, useState } from "react"
 import { getStatusColor, serviceTableCols } from "@/components/services-table/services-table-columns"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -55,6 +56,8 @@ async function getServiceLogsHtml(systemId: string, serviceName: string): Promis
 
 export default function ServicesTable({ systemId }: { systemId?: string }) {
 	const loadTime = Date.now()
+	const allSystems = useStore($allSystemsById)
+	const serviceManager = systemId ? allSystems[systemId]?.info?.smgr : undefined
 	const [data, setData] = useState<ServiceRecord[]>([])
 	const [sorting, setSorting] = useBrowserStorage<SortingState>(
 		`sort-sd-${systemId ? 1 : 0}`,
@@ -198,6 +201,12 @@ export default function ServicesTable({ systemId }: { systemId?: string }) {
 							<Trans>Services</Trans>
 						</CardTitle>
 						<div className="text-sm text-muted-foreground flex items-center flex-wrap">
+							{serviceManager && (
+								<>
+									<span className="font-mono">{serviceManager}</span>
+									<Separator orientation="vertical" className="h-4 mx-2 bg-primary/40" />
+								</>
+							)}
 							<Trans>Total: {data.length}</Trans>
 							<Separator orientation="vertical" className="h-4 mx-2 bg-primary/40" />
 							<Trans>Failed: {statusTotals[ServiceStatus.Failed]}</Trans>

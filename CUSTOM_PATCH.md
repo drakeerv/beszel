@@ -19,6 +19,10 @@ agent additions:
     `FetchServiceLogsFromAgent`.
   - Package Updates already displays the reporting manager; all package
     manager payloads pass through unchanged.
+  - The Services card displays the agent-reported generic service manager
+    (`smgr` in system info, CBOR key 28) next to service totals, matching the
+    package manager display. C agents report `systemd`, `openrc`, `procd`,
+    `qnap-daemon-mgr`, or `rc.d`.
 
 ## Go agent
 

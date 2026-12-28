@@ -88,6 +88,8 @@ export interface SystemInfo {
 	efs?: Record<string, number>
 	/** services [totalServices, numFailedServices] */
 	sv?: [number, number]
+	/** service manager backend name (systemd, openrc, procd, qnap-daemon-mgr, rc.d) */
+	smgr?: string
 	/** custom root disk name */
 	rdn?: string
 	/** pending package updates [total, security] (security omitted if unknown) */
