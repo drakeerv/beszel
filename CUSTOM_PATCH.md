@@ -1,7 +1,26 @@
-# Custom agent patch for Beszel v0.21.2
+# Custom Beszel fork for SmartHouse
 
 This branch (`custom/v0.21.2`) is based on upstream Beszel **v0.21.2**
-(`c97759f0ca4badc824ab0ff43f1571cc3c8f3a72`) with agent-only additions:
+(`c97759f0ca4badc824ab0ff43f1571cc3c8f3a72`) with generic services/UI and
+agent additions:
+
+## Hub / UI
+
+- Services are presented generically instead of systemd-only:
+  - UI component moved from `systemd-table/` to `services-table/`; types and
+    components renamed (`ServicesTable`, `ServiceRecord`, `ServiceDetails`).
+  - Card title is **Services**; labels are **Service state**, **Startup state**,
+    and **Service file**. Failed-services alert text says "monitored service".
+  - The legacy database collection `systemd_services` and stored alert key
+    `SystemdFailed` are retained for compatibility with existing records.
+  - Canonical API routes `GET /api/beszel/services/info` and
+    `GET /api/beszel/services/logs` (legacy `/api/beszel/systemd/*` routes kept
+    as aliases). Agent methods are `FetchServiceInfoFromAgent` and
+    `FetchServiceLogsFromAgent`.
+  - Package Updates already displays the reporting manager; all package
+    manager payloads pass through unchanged.
+
+## Go agent
 
 - **FreeBSD `pkg` package updates** (from upstream PR #3077): checks
   `pkg version -R -U -v -l '<'` without refreshing repository catalogues.
@@ -11,7 +30,7 @@ This branch (`custom/v0.21.2`) is based on upstream Beszel **v0.21.2**
   RSS feed.
 - **OpenRC service monitoring**: falls back to OpenRC when systemd is not
   available (`rc-status --all --format ini`), mapping `started`/`stopped`/
-  `crashed` services to the existing Beszel services panel and alerts.
+  `crashed` services to the existing services panel and alerts.
 - **OpenWrt procd service monitoring**: falls back to procd on OpenWrt
   (`ubus call service list`), reporting services with instances, running PIDs,
   and failed instances. Services with no instances (triggers/config-only
@@ -28,21 +47,23 @@ This branch (`custom/v0.21.2`) is based on upstream Beszel **v0.21.2**
 
 OpenRC, procd, FreeBSD rc.d, and QNAP daemon_mgr services have no per-service
 cgroup CPU/memory metrics, so CPU/memory show N/A and service logs remain
-unavailable. The stock hub still labels the services table "Systemd Services".
+unavailable.
 
 ## Build / test
 
-Requires Go 1.27.3+.
+Requires Go 1.27.3+ and bun/npm for the web UI.
 
 ```sh
+# agent
 go test -tags='testing no_ui' ./agent -count=1
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-w -s" -o beszel-agent_linux_amd64 ./internal/cmd/agent
-CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags "-w -s" -o beszel-agent_linux_arm64 ./internal/cmd/agent
-GOMIPS=softfloat CGO_ENABLED=0 GOOS=linux GOARCH=mips go build -trimpath -ldflags "-w -s" -o beszel-agent_linux_mips ./internal/cmd/agent
 CGO_ENABLED=0 GOOS=freebsd GOARCH=amd64 go build -trimpath -ldflags "-w -s" -o beszel-agent_freebsd_amd64 ./internal/cmd/agent
+
+# hub/UI
+(cd internal/site && bun install && bun run build)
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-w -s" -o beszel-hub ./internal/cmd/hub
 ```
 
-No hub or web UI changes are required; the stock v0.21.2 hub accepts the new
-agent data. Verified on FreeBSD/OPNsense, QNAP QTS, Alpine/OpenRC, and
-OpenWrt/procd. Avoid running `beszel-agent update` on hosts using this build, or
-the patched binary will be replaced with the upstream release.
+The sibling `SmartHouse/beszel/build-agent.sh` and `build-hub.sh` provide
+reproducible builds. Avoid running `beszel-agent update` on hosts using the
+agent build, or the patched binary will be replaced with the upstream release.
